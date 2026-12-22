@@ -6,7 +6,9 @@
 
 ```
 QuanX/
-├── QuanX.conf                  主配置文件：DNS、分流、重写、MITM
+├── QuanX.conf                  主配置文件：DNS、分流、MITM
+├── Rewrites/
+│   └── YouTube.conf            YouTube 远程重写规则
 ├── Rules/                      远程分流规则，按服务拆分
 │   ├── WeChat.list             微信
 │   ├── QQ.list                 QQ
@@ -94,7 +96,7 @@ YouTube 脚本需要 MITM 才能处理请求：
 - 支持后台播放
 - 不修改字幕与字幕翻译
 
-重写规则集中在 `QuanX.conf` 的 `[rewrite_local]`。
+重写规则集中在 `Rewrites/YouTube.conf`，由 `QuanX.conf` 的 `[rewrite_remote]` 拉取；脚本通过公开 raw 地址引用。
 
 ## 转换工具
 
