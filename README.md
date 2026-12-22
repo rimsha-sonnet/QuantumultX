@@ -27,7 +27,8 @@ QuanX/
 │   ├── OpenAI.list             OpenAI
 │   ├── Gemini.list             Gemini
 │   ├── YouTube.list            YouTube
-│   └── Google.list             Google 全系服务 + GFWList 代理兜底
+│   ├── Google.list             Google 全系服务
+│   └── GFW.list                GFWList 通用代理兜底
 ├── Scripts/                    Quantumult X 本地重写脚本
 │   ├── yt-auto-header.js       YouTube 请求头处理
 │   ├── yt-auto-request.js      YouTube 请求体处理
@@ -108,7 +109,7 @@ YouTube 脚本需要 MITM 才能处理请求：
 |--------|----------|
 | `private` / `apple` / `icloud` | `Rules/AppleChina.list` |
 | `telegramcidr` | `Rules/Telegram.list` |
-| `gfw` | `Rules/Google.list` |
+| `gfw` | `Rules/GFW.list` |
 
 使用 uv 运行：
 

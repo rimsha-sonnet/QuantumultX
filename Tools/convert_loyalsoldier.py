@@ -32,7 +32,7 @@ MERGE_TARGETS = {
     "apple": "AppleChina.list",
     "icloud": "AppleChina.list",
     "telegramcidr": "Telegram.list",
-    "gfw": "Google.list",
+    "gfw": "GFW.list",
 }
 
 
