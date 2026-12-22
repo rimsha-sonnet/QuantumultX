@@ -106,8 +106,9 @@ SOFTWARE.
       $done({ bodyBytes: qxBodyBytes(result.body) });
     } catch (error) {
       console.log("YouTube initplayback: " + String(error));
-      clearKeys(platform);
-      // Fail open: malformed/unknown UMP responses must reach YouTube.
+      // Do not clear keys here: a transient parse or decrypt failure does not
+      // invalidate the session key. Clearing would leave no path to recover
+      // until the next /config response, causing ads to pass through.
       $done({});
     }
   }
@@ -1252,20 +1253,25 @@ SOFTWARE.
     const players = [];
     let rewriteNextPart = false;
     function rewritePayload(bytes) {
-      const part = envelopeCodec.fromBinary(bytes);
-      if (part.compressionAlgorithm > 1) throw new Error("Unsupported UMP compression");
-      const decrypted = crypto.decrypt(part);
-      const gzipped = decrypted[0] === 31 && decrypted[1] === 139;
-      if (part.compressionAlgorithm === 1 && !gzipped) throw new Error("Invalid UMP gzip payload");
-      const plaintext = gzipped ? gunzipSync(decrypted) : decrypted;
-      const content = contentCodec.fromBinary(plaintext);
-      for (const item of content.contents) if (item.player) players.push(item.player);
-      transformWatch(content, options);
-      const output = contentCodec.toBinary(content);
-      if (sameBytes(output, plaintext)) return bytes;
-      const compressed = gzipped ? gzipSync(output, { level: 0, mtime: 0 }) : output;
-      Object.assign(part, crypto.encrypt(compressed));
-      return envelopeCodec.toBinary(part);
+      try {
+        const part = envelopeCodec.fromBinary(bytes);
+        if (part.compressionAlgorithm > 1) throw new Error("Unsupported UMP compression");
+        const decrypted = crypto.decrypt(part);
+        const gzipped = decrypted[0] === 31 && decrypted[1] === 139;
+        if (part.compressionAlgorithm === 1 && !gzipped) throw new Error("Invalid UMP gzip payload");
+        const plaintext = gzipped ? gunzipSync(decrypted) : decrypted;
+        const content = contentCodec.fromBinary(plaintext);
+        for (const item of content.contents) if (item.player) players.push(item.player);
+        transformWatch(content, options);
+        const output = contentCodec.toBinary(content);
+        if (sameBytes(output, plaintext)) return bytes;
+        const compressed = gzipped ? gzipSync(output, { level: 0, mtime: 0 }) : output;
+        Object.assign(part, crypto.encrypt(compressed));
+        return envelopeCodec.toBinary(part);
+      } catch (error) {
+        console.log("YouTube UMP part: " + String(error));
+        return bytes;
+      }
     }
     while (reader.hasNext) {
       const part = reader.readPart();

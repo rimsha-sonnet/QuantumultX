@@ -98,6 +98,8 @@ YouTube 脚本需要 MITM 才能处理请求：
 
 重写规则集中在 `Rewrites/YouTube.conf`，由 `QuanX.conf` 的 `[rewrite_remote]` 拉取；脚本通过公开 raw 地址引用。
 
+> 注意：新版 YouTube app 的播放流会改用 `initplayback` 的 UMP/SABR 响应，部分内容由服务端加密返回。此时脚本只能继续拦截可识别的广告端点，无法保证去除所有内嵌广告；如 app 仍保留少量广告，属于当前播放流的限制。
+
 ## 转换工具
 
 `Tools/convert_loyalsoldier.py` 将 Loyalsoldier 的 Clash YAML 规则转换为 Quantumult X 规则，并默认合并到现有服务文件：
