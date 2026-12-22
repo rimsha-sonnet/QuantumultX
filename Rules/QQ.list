@@ -1,0 +1,72 @@
+# NAME: QQ
+# AUTHOR: blackmatrix7
+# REPO: https://github.com/blackmatrix7/ios_rule_script
+# POLICY: direct
+# DESC: QQ / QQ 邮箱 / Qzone / 腾讯 QQ 相关域名
+# TOTAL: 65
+
+HOST-SUFFIX,extqq.com,direct
+HOST-SUFFIX,gtimg.cn,direct
+HOST-SUFFIX,gtimg.com,direct
+HOST-SUFFIX,gtimg.com.cn,direct
+HOST-SUFFIX,ifjqq.com,direct
+HOST-SUFFIX,imqq.cn,direct
+HOST-SUFFIX,imqq.com,direct
+HOST-SUFFIX,imqq.com.cn,direct
+HOST-SUFFIX,imqq.net,direct
+HOST-SUFFIX,imqq.net.cn,direct
+HOST-SUFFIX,imqq.org.cn,direct
+HOST-SUFFIX,mqqurl.com,direct
+HOST-SUFFIX,mqzoneapp.com,direct
+HOST-SUFFIX,qpic.cn,direct
+HOST-SUFFIX,qq.cn.com,direct
+HOST-SUFFIX,qq.com,direct
+HOST-SUFFIX,qq.com.cn,direct
+HOST-SUFFIX,qq.design,direct
+HOST-SUFFIX,qq.travel,direct
+HOST-SUFFIX,qq.wang,direct
+HOST-SUFFIX,qq.zone,direct
+HOST-SUFFIX,qqbrowser.mobi,direct
+HOST-SUFFIX,qqcfw.net,direct
+HOST-SUFFIX,qqclass.com,direct
+HOST-SUFFIX,qqclock.com,direct
+HOST-SUFFIX,qqdr.com,direct
+HOST-SUFFIX,qqexpert.cn,direct
+HOST-SUFFIX,qqexpert.com,direct
+HOST-SUFFIX,qqfamily.com,direct
+HOST-SUFFIX,qqgameapp.com,direct
+HOST-SUFFIX,qqgamedesign.com,direct
+HOST-SUFFIX,qqgamemall.com,direct
+HOST-SUFFIX,qqgames.com,direct
+HOST-SUFFIX,qqhangjia.cn,direct
+HOST-SUFFIX,qqhangjia.com,direct
+HOST-SUFFIX,qqhaoma.com,direct
+HOST-SUFFIX,qqhaoma.net,direct
+HOST-SUFFIX,qqimage.cn,direct
+HOST-SUFFIX,qqimage.com.cn,direct
+HOST-SUFFIX,qqimage.net,direct
+HOST-SUFFIX,qqimage.net.cn,direct
+HOST-SUFFIX,qqimg.net,direct
+HOST-SUFFIX,qqjapan.com,direct
+HOST-SUFFIX,qqmail.com,direct
+HOST-SUFFIX,qqmapyx.com,direct
+HOST-SUFFIX,qqmra.cn,direct
+HOST-SUFFIX,qqmra.com,direct
+HOST-SUFFIX,qqmusic.store,direct
+HOST-SUFFIX,qqnaozhong.com,direct
+HOST-SUFFIX,qqopenapp.com,direct
+HOST-SUFFIX,qqplusapp.com,direct
+HOST-SUFFIX,qqservice.mobi,direct
+HOST-SUFFIX,qqspark.com,direct
+HOST-SUFFIX,qqumall.com,direct
+HOST-SUFFIX,qqun.com,direct
+HOST-SUFFIX,qqurl.com,direct
+HOST-SUFFIX,qqwebapp.com,direct
+HOST-SUFFIX,qqwiki.com,direct
+HOST-SUFFIX,qqwinner.com,direct
+HOST-SUFFIX,qzone.com,direct
+HOST-SUFFIX,qzoneapp.com,direct
+HOST-SUFFIX,surveyqq.com,direct
+HOST-SUFFIX,tengyunqq.com,direct
+HOST-SUFFIX,wnsqzone.com,direct
+HOST-SUFFIX,wnsqzonebk.com,direct

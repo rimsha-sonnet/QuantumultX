@@ -1,0 +1,14 @@
+# NAME: ChatGPT
+# AUTHOR: blackmatrix7
+# REPO: https://github.com/blackmatrix7/ios_rule_script
+# UPDATED: 2025-06-06 09:20:00
+# POLICY: proxy
+# DESC: ChatGPT 专用域名（chatgpt.com / oaistatic / oaiusercontent 等）
+# NOTE: 从 blackmatrix7 OpenAI 规则中拆分的 ChatGPT 专用子集
+# TOTAL: 5
+
+HOST,chat.openai.com.cdn.cloudflare.net,proxy
+HOST-SUFFIX,chatgpt.com,proxy
+HOST-SUFFIX,chatgpt.livekit.cloud,proxy
+HOST-SUFFIX,oaistatic.com,proxy
+HOST-SUFFIX,oaiusercontent.com,proxy

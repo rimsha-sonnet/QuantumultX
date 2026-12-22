@@ -1,0 +1,39 @@
+# NAME: OpenAI
+# AUTHOR: blackmatrix7
+# REPO: https://github.com/blackmatrix7/ios_rule_script
+# UPDATED: 2025-06-06 09:20:00
+# POLICY: proxy
+# DESC: OpenAI API / 平台 / 认证与依赖域名
+# NOTE: blackmatrix7 OpenAI 规则（已移除 ChatGPT 专用子集，避免重复）
+# TOTAL: 30
+
+HOST,browser-intake-datadoghq.com,proxy
+HOST,openai-api.arkoselabs.com,proxy
+HOST,openaicom-api-bdcpf8c6d2e9atf6.z01.azurefd.net,proxy
+HOST,openaicomproductionae4b.blob.core.windows.net,proxy
+HOST,production-openaicom-storage.azureedge.net,proxy
+HOST,static.cloudflareinsights.com,proxy
+HOST-SUFFIX,ai.com,proxy
+HOST-SUFFIX,algolia.net,proxy
+HOST-SUFFIX,api.statsig.com,proxy
+HOST-SUFFIX,auth0.com,proxy
+HOST-SUFFIX,client-api.arkoselabs.com,proxy
+HOST-SUFFIX,events.statsigapi.net,proxy
+HOST-SUFFIX,featuregates.org,proxy
+HOST-SUFFIX,host.livekit.cloud,proxy
+HOST-SUFFIX,identrust.com,proxy
+HOST-SUFFIX,intercom.io,proxy
+HOST-SUFFIX,intercomcdn.com,proxy
+HOST-SUFFIX,launchdarkly.com,proxy
+HOST-SUFFIX,observeit.net,proxy
+HOST-SUFFIX,openai.com,proxy
+HOST-SUFFIX,openaiapi-site.azureedge.net,proxy
+HOST-SUFFIX,openaicom.imgix.net,proxy
+HOST-SUFFIX,segment.io,proxy
+HOST-SUFFIX,sentry.io,proxy
+HOST-SUFFIX,stripe.com,proxy
+HOST-SUFFIX,turn.livekit.cloud,proxy
+HOST-KEYWORD,openai,proxy
+IP-CIDR,24.199.123.28/32,proxy
+IP-CIDR,64.23.132.171/32,proxy
+IP-ASN,20473,proxy

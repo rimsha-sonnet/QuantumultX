@@ -1,0 +1,38 @@
+# NAME: Spotify
+# AUTHOR: blackmatrix7
+# REPO: https://github.com/blackmatrix7/ios_rule_script
+# UPDATED: 2025-06-06 09:16:55
+# POLICY: proxy
+# DESC: Spotify 音乐流媒体相关域名与 UA
+# TOTAL: 30
+
+HOST,audio4-ak-spotify-com.akamaized.net,proxy
+HOST,cdn-spotify-experiments.conductrics.com,proxy
+HOST,heads-ak-spotify-com.akamaized.net,proxy
+HOST,spotify.com.edgesuite.net,proxy
+HOST,spotify.map.fastly.net,proxy
+HOST,spotify.map.fastlylb.net,proxy
+HOST-SUFFIX,audio-ak-spotify-com.akamaized.net,proxy
+HOST-SUFFIX,byspotify.com,proxy
+HOST-SUFFIX,heads4-ak-spotify-com.akamaized.net,proxy
+HOST-SUFFIX,pscdn.co,proxy
+HOST-SUFFIX,scdn.co,proxy
+HOST-SUFFIX,spoti.fi,proxy
+HOST-SUFFIX,spotify-com.akamaized.net,proxy
+HOST-SUFFIX,spotify-everywhere.com,proxy
+HOST-SUFFIX,spotify.app.link,proxy
+HOST-SUFFIX,spotify.com,proxy
+HOST-SUFFIX,spotify.design,proxy
+HOST-SUFFIX,spotifycdn.com,proxy
+HOST-SUFFIX,spotifycdn.net,proxy
+HOST-SUFFIX,spotifycharts.com,proxy
+HOST-SUFFIX,spotifycodes.com,proxy
+HOST-SUFFIX,spotifyforbrands.com,proxy
+HOST-SUFFIX,spotifyjobs.com,proxy
+HOST-SUFFIX,spotifynewsroom.jp,proxy
+HOST-SUFFIX,spotilocal.com,proxy
+HOST-SUFFIX,tospotify.com,proxy
+HOST-KEYWORD,spotify,proxy
+USER-AGENT,Spotify*,proxy
+IP-CIDR,104.154.127.126/32,proxy
+IP-CIDR,35.186.224.47/32,proxy

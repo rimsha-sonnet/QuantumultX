@@ -1,0 +1,52 @@
+# NAME: 淘宝
+# AUTHOR: blackmatrix7
+# REPO: https://github.com/blackmatrix7/ios_rule_script
+# POLICY: direct
+# DESC: 淘宝 / 天猫 / 阿里妈妈等购物相关域名
+# TOTAL: 45
+
+HOST-SUFFIX,hz.pre.tbusergw.taobao.net,direct
+HOST-SUFFIX,hz.tbusergw.taobao.net,direct
+HOST-SUFFIX,juhuasuan.com,direct
+HOST-SUFFIX,juwuxian.com,direct
+HOST-SUFFIX,mashort.cn,direct
+HOST-SUFFIX,pailitao.com,direct
+HOST-SUFFIX,pepsitmall.com,direct
+HOST-SUFFIX,rj.m.taobao.co,direct
+HOST-SUFFIX,searchtb.com,direct
+HOST-SUFFIX,tao123.com,direct
+HOST-SUFFIX,taobao,direct
+HOST-SUFFIX,taobao.cn,direct
+HOST-SUFFIX,taobao.com,direct
+HOST-SUFFIX,taobao.org,direct
+HOST-SUFFIX,taobao.wang,direct
+HOST-SUFFIX,taobaocdn.com,direct
+HOST-SUFFIX,taobaotest.com,direct
+HOST-SUFFIX,taobaotesting.com,direct
+HOST-SUFFIX,taobizhong.com,direct
+HOST-SUFFIX,taohua.com,direct
+HOST-SUFFIX,taojianghu.com,direct
+HOST-SUFFIX,taopiaopiao.com,direct
+HOST-SUFFIX,taotv.cn,direct
+HOST-SUFFIX,taotv.com,direct
+HOST-SUFFIX,taotv.com.cn,direct
+HOST-SUFFIX,taotv.net,direct
+HOST-SUFFIX,tb.cn,direct
+HOST-SUFFIX,tb.pub,direct
+HOST-SUFFIX,tbcache.com,direct
+HOST-SUFFIX,tbcdn.cn,direct
+HOST-SUFFIX,tbcdn.com,direct
+HOST-SUFFIX,tburl.in,direct
+HOST-SUFFIX,tianmao.cn,direct
+HOST-SUFFIX,tianmao.com,direct
+HOST-SUFFIX,tmall,direct
+HOST-SUFFIX,tmall.com,direct
+HOST-SUFFIX,tmall.hk,direct
+HOST-SUFFIX,tmall.ru,direct
+HOST-SUFFIX,tmallgenie.com,direct
+HOST-SUFFIX,tmallgenieapi.com,direct
+HOST-SUFFIX,tmallplay.cn,direct
+HOST-SUFFIX,tmallplay.com.cn,direct
+HOST-SUFFIX,tmallplay.net,direct
+HOST-SUFFIX,tmalltv.com,direct
+HOST-SUFFIX,wowtb.com,direct

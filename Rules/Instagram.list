@@ -1,0 +1,12 @@
+# NAME: Instagram
+# AUTHOR: blackmatrix7
+# REPO: https://github.com/blackmatrix7/ios_rule_script
+# UPDATED: 2025-06-06 09:16:56
+# POLICY: proxy
+# DESC: Instagram 相关域名
+# TOTAL: 4
+
+HOST-SUFFIX,cdninstagram.com,proxy
+HOST-SUFFIX,instagr.am,proxy
+HOST-SUFFIX,instagram.com,proxy
+HOST-KEYWORD,instagram,proxy

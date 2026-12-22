@@ -1,0 +1,21 @@
+# NAME: Gemini
+# AUTHOR: blackmatrix7
+# REPO: https://github.com/blackmatrix7/ios_rule_script
+# UPDATED: 2025-06-06 09:20:02
+# POLICY: proxy
+# DESC: Google Gemini / Bard / DeepMind 等 AI 服务
+# TOTAL: 13
+
+HOST,ai.google.dev,proxy
+HOST,alkalimakersuite-pa.clients6.google.com,proxy
+HOST,makersuite.google.com,proxy
+HOST-SUFFIX,bard.google.com,proxy
+HOST-SUFFIX,deepmind.com,proxy
+HOST-SUFFIX,deepmind.google,proxy
+HOST-SUFFIX,gemini.google.com,proxy
+HOST-SUFFIX,generativeai.google,proxy
+HOST-SUFFIX,proactivebackend-pa.googleapis.com,proxy
+HOST-SUFFIX,apis.google.com,proxy
+HOST-KEYWORD,colab,proxy
+HOST-KEYWORD,developerprofiles,proxy
+HOST-KEYWORD,generativelanguage,proxy
