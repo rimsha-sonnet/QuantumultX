@@ -76,6 +76,15 @@ YouTube 脚本需要 MITM 才能处理请求：
 - [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)
 - [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules)
 
+## TikTok 兼容说明
+
+`TikTok.list` 已包含 `snssdk.com` 并置于抖音直连规则之后，确保 TikTok 使用到的共享 ByteDance 接口不被误直连。使用时建议：
+
+- 选择原生、干净或明确支持 TikTok 的节点；TikTok 对数据中心 IP 检测较严格。
+- 区域内容主要由出口 IP 决定，切换地区时直接切换 TikTok 使用的节点或策略组。
+- 不建议对本仓库的 TikTok 规则叠加旧式改参数重写，最新版 TikTok 通常只需分流到可用节点。
+- 如果同时使用抖音，抖音域名继续由 `DouYin.list` 直连；仅 TikTok 相关流量走代理。
+
 ## YouTube 增强
 
 `Scripts/yt-auto-*.js` 通过本地重写实现：
