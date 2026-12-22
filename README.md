@@ -213,18 +213,12 @@ QuanX/
 
 ### 1. 导入配置
 
-仓库为私有仓库，Quantumult X 拉取 raw 文件需要 GitHub 认证。`QuanX.conf` 中的规则地址使用 `GITHUB_TOKEN` 占位符：
-
-```text
-https://GITHUB_TOKEN@raw.githubusercontent.com/rimsha-sonnet/QuantumultX/main/Rules/WeChat.list
-```
-
-将 `GITHUB_TOKEN` 替换为具有私有仓库 `Contents: Read` 权限的 GitHub Fine-grained PAT（或 classic PAT 的 `repo` 权限）。建议只给该 token 最小读取权限，不要提交到仓库。
+仓库已设置为公开，Quantumult X 可直接匿名拉取远程规则。
 
 在 Quantumult X 中导入主配置：
 
 ```
-https://GITHUB_TOKEN@raw.githubusercontent.com/rimsha-sonnet/QuantumultX/main/QuanX.conf
+https://raw.githubusercontent.com/rimsha-sonnet/QuantumultX/main/QuanX.conf
 ```
 
 ### 2. 配置订阅
