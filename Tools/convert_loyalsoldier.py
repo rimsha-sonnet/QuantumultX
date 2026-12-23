@@ -28,9 +28,9 @@ LISTS = {
 DEFAULT_LISTS = ["private", "apple", "icloud", "gfw", "telegramcidr"]
 
 MERGE_TARGETS = {
-    "private": "AppleChina.list",
-    "apple": "AppleChina.list",
-    "icloud": "AppleChina.list",
+    "private": "Apple.list",
+    "apple": "Apple.list",
+    "icloud": "Apple.list",
     "telegramcidr": "Telegram.list",
     "gfw": "GFW.list",
 }

@@ -16,7 +16,7 @@ QuanX/
 │   ├── AliPay.list             支付宝
 │   ├── DouYin.list             抖音
 │   ├── BiliBili.list           哔哩哔哩
-│   ├── AppleChina.list         Apple 全球服务（不区分地区）/ 私有网络直连
+│   ├── Apple.list              Apple 全球服务（不区分地区）/ 私有网络直连
 │   ├── X.list                  X（原 Twitter）
 │   ├── TikTok.list             TikTok
 │   ├── Telegram.list           Telegram
@@ -107,7 +107,7 @@ YouTube 脚本需要 MITM 才能处理请求：
 
 | 源规则 | 目标文件 |
 |--------|----------|
-| `private` / `apple` / `icloud` | `Rules/AppleChina.list` |
+| `private` / `apple` / `icloud` | `Rules/Apple.list` |
 | `telegramcidr` | `Rules/Telegram.list` |
 | `gfw` | `Rules/GFW.list` |
 
