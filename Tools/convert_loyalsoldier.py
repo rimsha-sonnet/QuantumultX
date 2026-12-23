@@ -12,7 +12,7 @@ RAW_URL = "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release/{n
 
 LISTS = {
     "private": ("direct", "私有网络专用域名"),
-    "apple": ("direct", "Apple 在中国大陆可直连的域名"),
+    "apple": ("direct", "Apple 全球服务域名（不区分地区）"),
     "icloud": ("direct", "iCloud 域名"),
     "google": ("direct", "Google 在中国大陆可直连的域名"),
     "gfw": ("proxy", "GFWList 域名"),
