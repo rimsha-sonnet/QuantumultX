@@ -1,6 +1,6 @@
 # Quantumult X 配置
 
-自用的 Quantumult X 配置仓库，包含按服务拆分的远程分流规则、YouTube 与 Spotify 增强脚本，以及 Loyalsoldier 规则转换工具。
+自用的 Quantumult X 配置仓库，包含按服务拆分的远程分流规则、YouTube 去广告与后台播放脚本，以及 Loyalsoldier 规则转换工具。
 
 ## 仓库结构
 
@@ -8,8 +8,7 @@
 QuanX/
 ├── QuanX.conf                  主配置文件：DNS、分流、MITM
 ├── Rewrites/
-│   ├── YouTube.conf            YouTube 远程重写规则
-│   └── Spotify.conf            Spotify 远程重写规则
+│   └── YouTube.conf            YouTube 远程重写规则
 ├── Rules/                      远程分流规则，按服务拆分
 │   ├── WeChat.list             微信
 │   ├── QQ.list                 QQ
@@ -33,10 +32,7 @@ QuanX/
 ├── Scripts/                    Quantumult X 本地重写脚本
 │   ├── yt-auto-header.js       YouTube 请求头处理
 │   ├── yt-auto-request.js      YouTube 请求体处理
-│   ├── yt-auto-response.js     YouTube 响应体处理
-│   ├── spotify-header.js       Spotify 请求头处理
-│   ├── spotify-proto.js        Spotify 账户属性与广告处理
-│   └── spotify-url.js          Spotify 歌手 / 专辑页参数修正
+│   └── yt-auto-response.js     YouTube 响应体处理
 ├── Tools/
 │   └── convert_loyalsoldier.py Loyalsoldier Clash 规则转换为 QX 规则
 ├── pyproject.toml              uv 项目配置，Python >= 3.13
@@ -61,13 +57,13 @@ https://raw.githubusercontent.com/rimsha-sonnet/QuantumultX/main/QuanX.conf
 
 ### 开启 MITM
 
-YouTube 与 Spotify 脚本需要 MITM 才能处理请求：
+YouTube 脚本需要 MITM 才能处理请求：
 
 1. 在 Quantumult X 中安装并信任证书。
 2. 在 `[mitm]` 的 `hostname` 中保留或补充需要的域名。
 3. 将证书密码和证书内容填写到 `[mitm]` 的注释位。
 
-`QuanX.conf` 当前保留 YouTube 与 Spotify 相关 MITM 域名，其他重写和策略组已清理。
+`QuanX.conf` 当前只保留 YouTube 相关 MITM 域名，其他重写和策略组已清理。
 
 ## 分流设计
 
@@ -104,19 +100,6 @@ YouTube 与 Spotify 脚本需要 MITM 才能处理请求：
 重写规则集中在 `Rewrites/YouTube.conf`，由 `QuanX.conf` 的 `[rewrite_remote]` 拉取；脚本通过公开 raw 地址引用。
 
 > 注意：新版 YouTube app 的播放流会改用 `initplayback` 的 UMP/SABR 响应，部分内容由服务端加密返回。此时脚本只能继续拦截可识别的广告端点，无法保证去除所有内嵌广告；如 app 仍保留少量广告，属于当前播放流的限制。
-
-## Spotify 增强
-
-`Scripts/spotify-*.js` 通过远程重写并配合 MITM 实现：
-
-- 移除定制接口的 `If-None-Match`，避免 304 缓存导致账户属性未下发
-- 修改 `bootstrap` 与 `customize` 响应中的账户属性，关闭广告并启用 Premium 能力
-- 关闭随机播放相关属性，尽量启用顺序播放
-- 通过 `mixing-tools` 等 Premium 属性启用播放队列编辑入口
-
-重写规则集中在 `Rewrites/Spotify.conf`，由 `QuanX.conf` 的 `[rewrite_remote]` 拉取；脚本通过公开 raw 地址引用。
-
-> 注意：Spotify 客户端版本更新后可能调整账户属性字段或队列入口的展示逻辑，脚本无法保证所有版本的播放队列管理都会出现；如未生效，需要结合 Spotify 抓包进一步定位。脚本仅处理 HTTP 200 的 `POST` 响应，其他请求或响应结构异常时直接透传。
 
 ## 转换工具
 
