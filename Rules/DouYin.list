@@ -3,13 +3,16 @@
 # REPO: https://github.com/blackmatrix7/ios_rule_script
 # POLICY: direct
 # DESC: 抖音 / 字节跳动国内服务域名
-# NOTE: 补充抖音头像、评论图（byteimg / toutiaoimg / zjcdn / bytednsdoc）与主站域名，统一走直连
-# TOTAL: 25
+# NOTE: 补充抖音头像、评论图与 TNC 调度接口（zijieapi）等域名，统一走直连
+# TOTAL: 32
 
 HOST-SUFFIX,amemv.com,direct
 HOST-SUFFIX,bdurl.net,direct
+HOST-SUFFIX,bytecdn.cn,direct
+HOST-SUFFIX,bytecdn.com,direct
 HOST-SUFFIX,byteimg.com,direct
 HOST-SUFFIX,bytednsdoc.com,direct
+HOST-SUFFIX,bytemaimg.com,direct
 HOST-SUFFIX,douyin.com,direct
 HOST-SUFFIX,douyincdn.com,direct
 HOST-SUFFIX,douyinliving.com,direct
@@ -21,6 +24,7 @@ HOST-SUFFIX,idouyinpic.com,direct
 HOST-SUFFIX,idouyinstatic.com,direct
 HOST-SUFFIX,idouyinvod.com,direct
 HOST-SUFFIX,iesdouyin.com,direct
+HOST-SUFFIX,iesdouyin.net,direct
 HOST-SUFFIX,ixigua.com,direct
 HOST-SUFFIX,ixiguavideo.com,direct
 HOST-SUFFIX,pstatp.com,direct
@@ -30,4 +34,7 @@ HOST-SUFFIX,toutiaocdn.com,direct
 HOST-SUFFIX,toutiaoimg.cn,direct
 HOST-SUFFIX,toutiaoimg.com,direct
 HOST-SUFFIX,toutiaoimg.net,direct
+HOST-SUFFIX,toutiaostatic.com,direct
+HOST-SUFFIX,zijieapi.com,direct
+HOST-SUFFIX,zijieapi.net,direct
 HOST-SUFFIX,zjcdn.com,direct
