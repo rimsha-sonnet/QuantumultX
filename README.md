@@ -135,11 +135,11 @@ python Tools/convert_loyalsoldier.py --source-dir /tmp
 ## 配置要点
 
 - DNS 不使用系统解析，禁用 IPv6 AAAA。
-- 优先使用 DoH3，并配置国内 DoH 与 UDP DNS 兜底。
+- 优先使用 DoH3，本地解析使用阿里与腾讯国内 DoH（双份冗余）。
 - 默认丢弃 443 端口的 STUN 和 QUIC 包。
 - `[policy]` 为空，规则统一使用 Quantumult X 内置 `direct`、`proxy`、`reject` 策略，不依赖自定义策略组。
 - `excluded_routes` 排除常见私有网段，避免本地回环和局域网流量进入代理。
-- `dns_exclusion_list` 将运营商认证、银行认证、mDNS 等域名交给系统解析。
+- `dns_exclusion_list` 对运营商认证、银行认证、mDNS 等域名禁用占位 IP（198.18.0.0/15）映射，改用真实 DNS 解析。
 
 ## 更新规则
 
