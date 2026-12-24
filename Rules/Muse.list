@@ -1,0 +1,17 @@
+# NAME: Muse
+# POLICY: proxy
+# DESC: Meta Muse AI（muse.ai 网页与 App，com.facebook.hatch）域名及 Meta 登录/内容依赖
+# NOTE: Muse 复用 Meta AI 与 Meta 账户基础设施；workers.dev 仅包含 Muse 专属子域
+# TOTAL: 11
+
+HOST-SUFFIX,muse.ai,proxy
+HOST-SUFFIX,metaaiusercontent.com,proxy
+HOST-SUFFIX,ecto1usercontent.com,proxy
+HOST-SUFFIX,meta-agents-apps.workers.dev,proxy
+HOST-SUFFIX,meta.ai,proxy
+HOST-SUFFIX,metaaivm.com,proxy
+HOST-SUFFIX,meta.com,proxy
+HOST-SUFFIX,facebook.com,proxy
+HOST-SUFFIX,fbcdn.net,proxy
+HOST-SUFFIX,fbsbx.com,proxy
+HOST-SUFFIX,cdninstagram.com,proxy

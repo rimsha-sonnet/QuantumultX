@@ -25,6 +25,7 @@ QuanX/
 │   ├── Instagram.list          Instagram
 │   ├── ChatGPT.list            ChatGPT
 │   ├── OpenAI.list             OpenAI
+│   ├── Muse.list               Muse（Meta AI 智能体，muse.ai）
 │   ├── Gemini.list             Gemini
 │   ├── YouTube.list            YouTube
 │   ├── Google.list             Google 全系服务
@@ -70,7 +71,7 @@ YouTube 脚本需要 MITM 才能处理请求：
 规则按“具体服务优先、泛匹配兜底”排序：
 
 1. 直连服务：微信、QQ、淘宝、支付宝、抖音、哔哩哔哩、Apple 全球（不区分地区）与私有网络。
-2. 海外代理服务：X、TikTok、Telegram、Spotify、Netflix、Instagram、ChatGPT、OpenAI。
+2. 海外代理服务：X、TikTok、Telegram、Spotify、Netflix、Instagram、ChatGPT、OpenAI、Muse。
 3. Google 系：Gemini、YouTube 在前，Google 泛匹配在后。
 4. 本地兜底：私有 IP、YouTube 关键域名、`geoip, cn` 直连、`final, proxy`。
 
