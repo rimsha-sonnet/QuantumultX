@@ -17,7 +17,7 @@ QuanX/
 │   ├── DouYin.list             抖音
 │   ├── BiliBili.list           哔哩哔哩
 │   ├── Apple.list              Apple 全球服务（不区分地区）/ 私有网络直连
-│   ├── X.list                  X（原 Twitter）
+│   ├── X.list                  X（原 Twitter）/ SpaceXSI（原 xAI、Grok）/ SpaceX / Starlink
 │   ├── TikTok.list             TikTok
 │   ├── Telegram.list           Telegram
 │   ├── Spotify.list            Spotify

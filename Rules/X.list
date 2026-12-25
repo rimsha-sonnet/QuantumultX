@@ -2,12 +2,13 @@
 # AUTHOR: blackmatrix7
 # REPO: https://github.com/blackmatrix7/ios_rule_script
 # POLICY: proxy
-# DESC: X（原 Twitter）/ x.com / t.co / twimg 等
-# TOTAL: 33
+# DESC: X（原 Twitter）+ SpaceXSI（原 xAI：Grok / Cursor 等）+ SpaceX / Starlink 服务
+# NOTE: IP 包含 X(AS13414) 全部 IPv4 网段及原有 CIDR，另加 AS13414 / AS14593(SpaceX) 的 IP-ASN(no-resolve)
+# TOTAL: 76
 
 HOST-SUFFIX,ads-twitter.com,proxy
+HOST,twitter.map.fastly.net,proxy
 HOST-SUFFIX,cms-twdigitalassets.com,proxy
-HOST-SUFFIX,grok.com,proxy
 HOST-SUFFIX,periscope.tv,proxy
 HOST-SUFFIX,pscp.tv,proxy
 HOST-SUFFIX,t.co,proxy
@@ -31,10 +32,53 @@ HOST-SUFFIX,twttr.net,proxy
 HOST-SUFFIX,twvid.com,proxy
 HOST-SUFFIX,vine.co,proxy
 HOST-SUFFIX,x.com,proxy
+HOST-SUFFIX,x.ai,proxy
+HOST-SUFFIX,spacex.ai,proxy
+HOST-SUFFIX,spacexsi.com,proxy
+HOST-SUFFIX,grok.com,proxy
+HOST-SUFFIX,grokbot.com,proxy
+HOST-SUFFIX,grokipedia.com,proxy
+HOST-SUFFIX,grokusercontent.com,proxy
+HOST-SUFFIX,cursor.com,proxy
+HOST-SUFFIX,cursor.sh,proxy
+HOST-SUFFIX,cursor-cdn.com,proxy
+HOST-SUFFIX,cursorapi.com,proxy
+HOST-SUFFIX,cursorvm.com,proxy
+HOST-SUFFIX,spacex.com,proxy
+HOST-SUFFIX,spacex.net,proxy
+HOST-SUFFIX,starlink.com,proxy
+HOST-SUFFIX,starlink.net,proxy
+HOST-SUFFIX,starlinkhardware.com,proxy
 HOST-KEYWORD,twitter,proxy
+IP-CIDR,64.63.0.0/18,proxy
+IP-CIDR,64.63.30.0/24,proxy
+IP-CIDR,64.63.31.0/24,proxy
+IP-CIDR,64.63.33.0/24,proxy
+IP-CIDR,64.63.46.0/24,proxy
+IP-CIDR,64.63.47.0/24,proxy
+IP-CIDR,64.63.49.0/24,proxy
+IP-CIDR,64.63.62.0/24,proxy
+IP-CIDR,64.63.63.0/24,proxy
+IP-CIDR,69.195.160.0/19,proxy
+IP-CIDR,103.252.112.0/23,proxy
+IP-CIDR,103.252.114.0/23,proxy
+IP-CIDR,104.244.42.0/24,proxy
+IP-CIDR,104.244.44.0/24,proxy
+IP-CIDR,104.244.45.0/24,proxy
+IP-CIDR,104.244.46.0/24,proxy
+IP-CIDR,104.244.47.0/24,proxy
+IP-CIDR,188.64.224.0/21,proxy
 IP-CIDR,192.133.76.0/22,proxy
+IP-CIDR,199.16.156.0/22,proxy
+IP-CIDR,199.16.156.0/23,proxy
 IP-CIDR,199.59.148.0/22,proxy
+IP-CIDR,199.96.56.0/23,proxy
 IP-CIDR,199.96.56.0/21,proxy
 IP-CIDR,202.160.128.0/22,proxy
+IP-CIDR,202.160.128.0/24,proxy
+IP-CIDR,202.160.129.0/24,proxy
+IP-CIDR,202.160.130.0/24,proxy
+IP-CIDR,202.160.131.0/24,proxy
 IP-CIDR,209.237.192.0/19,proxy
-IP-CIDR,69.195.160.0/19,proxy
+IP-ASN,13414,proxy,no-resolve
+IP-ASN,14593,proxy,no-resolve
