@@ -11,8 +11,8 @@ QuanX/
 │   └── YouTube.conf            YouTube 远程重写规则
 ├── Rules/                      远程分流规则，按服务拆分
 │   ├── WeChat.list             微信
-│   ├── QQ.list                 QQ
-│   ├── Taobao.list             淘宝
+│   ├── QQ.list                 腾讯 / QQ（上游 Tencent.list 全量）
+│   ├── Taobao.list             淘宝 / 阿里（上游 Alibaba.list 全量）
 │   ├── AliPay.list             支付宝
 │   ├── DouYin.list             抖音
 │   ├── BiliBili.list           哔哩哔哩
@@ -70,14 +70,14 @@ YouTube 脚本需要 MITM 才能处理请求：
 
 规则按“具体服务优先、泛匹配兜底”排序：
 
-1. 直连服务：微信、QQ、淘宝、支付宝、抖音、哔哩哔哩、Apple 全球（不区分地区）与私有网络。
+1. 直连服务：微信、腾讯全系（Tencent）、阿里全系（Alibaba）、支付宝、抖音、哔哩哔哩、Apple 全球（不区分地区）与私有网络。
 2. 海外代理服务：X、TikTok、Telegram、Spotify、Netflix、Instagram、ChatGPT、OpenAI、Muse。
 3. Google 系：Gemini、YouTube 在前，Google 泛匹配在后。
 4. 本地兜底：私有 IP、YouTube 关键域名、`geoip, cn` 直连、`final, proxy`。
 
 规则来源：
 
-- [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)
+- [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)（`QQ.list` 同步自上游 `Tencent`、`Taobao.list` 同步自上游 `Alibaba`，`Apple.list` 与 `Google.list` 为上游全量加私有网络/本地补充域名）
 - [Loyalsoldier/clash-rules](https://github.com/Loyalsoldier/clash-rules)
 
 ## TikTok 兼容说明
