@@ -15,7 +15,6 @@ LISTS = {
     "apple": ("direct", "Apple 全球服务域名（不区分地区）"),
     "icloud": ("direct", "iCloud 域名"),
     "google": ("direct", "Google 在中国大陆可直连的域名"),
-    "gfw": ("proxy", "GFWList 域名"),
     "direct": ("direct", "直连域名"),
     "proxy": ("proxy", "代理域名"),
     "reject": ("reject", "广告域名"),
@@ -25,14 +24,13 @@ LISTS = {
     "cncidr": ("direct", "中国大陆 IP 地址"),
 }
 
-DEFAULT_LISTS = ["private", "apple", "icloud", "gfw", "telegramcidr"]
+DEFAULT_LISTS = ["private", "apple", "icloud", "telegramcidr"]
 
 MERGE_TARGETS = {
     "private": "Apple.list",
     "apple": "Apple.list",
     "icloud": "Apple.list",
     "telegramcidr": "Telegram.list",
-    "gfw": "GFW.list",
 }
 
 
