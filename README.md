@@ -28,7 +28,8 @@ QuanX/
 │   ├── Muse.list               Muse（Meta AI 智能体，muse.ai）
 │   ├── Gemini.list             Gemini
 │   ├── YouTube.list            YouTube
-│   └── Google.list             Google 全系服务
+│   ├── Google.list             Google 全系服务
+│   └── ClaudeBlock.list        Claude Code / Claude 服务封禁（reject，置顶优先匹配）
 ├── Scripts/                    Quantumult X 本地重写脚本
 │   ├── yt-auto-header.js       YouTube 请求头处理
 │   ├── yt-auto-request.js      YouTube 请求体处理
@@ -67,8 +68,9 @@ YouTube 脚本需要 MITM 才能处理请求：
 
 ## 分流设计
 
-规则按“具体服务优先、泛匹配兜底”排序：
+规则按“封禁优先、具体服务次之、泛匹配兜底”排序：
 
+0. 封禁：`ClaudeBlock.list` 置顶，拦截 Claude Code 核心 API、登录与更新域名及 Anthropic 自有 IP（AS399358）。
 1. 直连服务：微信、腾讯全系（Tencent）、阿里全系（Alibaba）、支付宝、抖音、哔哩哔哩、Apple 全球（不区分地区）与私有网络。
 2. 海外代理服务：X、TikTok、Telegram、Spotify、Netflix、Instagram、ChatGPT、OpenAI、Muse。
 3. Google 系：Gemini、YouTube 在前，Google 泛匹配在后。
