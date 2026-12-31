@@ -2,8 +2,9 @@
 # AUTHOR: blackmatrix7
 # REPO: https://github.com/blackmatrix7/ios_rule_script
 # POLICY: proxy
-# DESC: TikTok / CapCut / ByteDance 国际服务（snssdk.com 覆盖为代理，避免被抖音直连规则抢先）
-# TOTAL: 35
+# DESC: TikTok / CapCut / ByteDance 国际服务域名、IP 与 UA（代理）
+# NOTE: snssdk.com 为抖音/TikTok 共享 SDK 域名，统一由 DouYin.list 直连，避免双份规则冲突
+# TOTAL: 34
 
 HOST,lf16-effectcdn.byteeffecttos-g.com,proxy
 HOST,lf16-pkgcdn.pitaya-clientai.com,proxy
@@ -21,7 +22,6 @@ HOST-SUFFIX,ibytedtos.com,proxy
 HOST-SUFFIX,ibyteimg.com,proxy
 HOST-SUFFIX,ipstatp.com,proxy
 HOST-SUFFIX,isnssdk.com,proxy
-HOST-SUFFIX,snssdk.com,proxy
 HOST-SUFFIX,marscode.com,proxy
 HOST-SUFFIX,muscdn.com,proxy
 HOST-SUFFIX,musical.ly,proxy

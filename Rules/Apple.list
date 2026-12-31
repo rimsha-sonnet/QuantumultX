@@ -5,7 +5,8 @@
 # POLICY: direct
 # DESC: Apple 全球服务（上游 Apple.list 全量）与局域网/路由器/私有地址（Loyalsoldier 私有网络规则）直连
 # NOTE: Apple 上游全量 1880 条 + 保留本地私有网络/局域网补充 133 条
-# TOTAL: 2013
+# NOTE: 已移除上游 akadns.net 泛后缀直连（Akamai 共享后缀，避免误直连非 Apple 域名），保留 Apple 专属 akadns 子域
+# TOTAL: 2012
 HOST,a1.mzstatic.com,direct
 HOST,a2.mzstatic.com,direct
 HOST,a3.mzstatic.com,direct
@@ -437,7 +438,6 @@ HOST-SUFFIX,airtunes.com,direct
 HOST-SUFFIX,airtunes.info,direct
 HOST-SUFFIX,airtunes.net,direct
 HOST-SUFFIX,ajtalk.com,direct
-HOST-SUFFIX,akadns.net,direct
 HOST-SUFFIX,albeats.com,direct
 HOST-SUFFIX,alchemysynth.com,direct
 HOST-SUFFIX,annstores.net,direct

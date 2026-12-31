@@ -71,10 +71,10 @@ YouTube 脚本需要 MITM 才能处理请求：
 规则按“封禁优先、具体服务次之、泛匹配兜底”排序：
 
 0. 封禁：`ClaudeBlock.list` 置顶，拦截 Claude Code 核心 API、登录与更新域名及 Anthropic 自有 IP（AS399358）。
-1. 直连服务：微信、腾讯全系（Tencent）、阿里全系（Alibaba）、支付宝、抖音、哔哩哔哩、Apple 全球（不区分地区）与私有网络。
-2. 海外代理服务：X、TikTok、Telegram、Spotify、Netflix、Instagram、ChatGPT、OpenAI、Muse。
+1. 直连服务：微信、腾讯全系（Tencent）、阿里全系（Alibaba）、支付宝、抖音、哔哩哔哩、Apple 全球（不区分地区）与私有网络，以及 `[filter_local]` 中的国内常用域名。
+2. 海外代理服务：X、TikTok、Telegram、Spotify、Netflix、Instagram、ChatGPT、OpenAI、Muse，以及 `[filter_local]` 中的常用海外域名（维基百科、Reddit、GitHub、StackOverflow、Discord 等）。
 3. Google 系：Gemini、YouTube 在前，Google 泛匹配在后。
-4. 本地兜底：本地/保留网段 IP（127/8、169.254/16、224/4 及对应 IPv6 段）直连，`browserleaks` 测试域名代理，`geoip, cn` 国内 IP 直连，`final, proxy` 其余走代理。
+4. 本地兜底：本地/保留网段 IP（127/8、169.254/16、224/4 及对应 IPv6 段）直连、`browserleaks` 测试域名代理 → 国内常用域名直连（百度、网易、微博、知乎、小红书等 41 个后缀）→ 常用海外域名代理（24 个后缀）→ `geoip, cn` 国内 IP 直连 → `final, proxy` 其余走代理。常用海外域名在域名层直接走代理，不再先向国内 DoH 查询 IP 做 `geoip` 判断，避免额外解析延迟与 DNS 污染干扰；未命中任何域名规则的其余站点继续按 `geoip, cn` → `final, proxy` 处理。
 
 规则来源：
 
@@ -83,7 +83,7 @@ YouTube 脚本需要 MITM 才能处理请求：
 
 ## TikTok 兼容说明
 
-`TikTok.list` 已包含 `snssdk.com` 并置于抖音直连规则之后，确保 TikTok 使用到的共享 ByteDance 接口不被误直连。使用时建议：
+`snssdk.com` 是抖音与 TikTok 共用的字节跳动 SDK 域名，已统一由 `DouYin.list` 直连，并从 `TikTok.list` 中移除同名 `proxy` 后缀规则，避免两份规则互相冲突。TikTok 自身的专属域名（`tiktok.com`、`tiktokv.com`、`musical.ly`、`isnssdk.com` 等）仍由 `TikTok.list` 走代理。使用时建议：
 
 - 选择原生、干净或明确支持 TikTok 的节点；TikTok 对数据中心 IP 检测较严格。
 - 区域内容主要由出口 IP 决定，切换地区时直接切换 TikTok 使用的节点或策略组。
