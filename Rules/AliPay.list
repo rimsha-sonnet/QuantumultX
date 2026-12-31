@@ -1,8 +1,9 @@
 # NAME: 支付宝
 # AUTHOR: blackmatrix7
-# REPO: https://github.com/blackmatrix7/ios_rule_script
 # POLICY: direct
 # DESC: 支付宝 / Alipay 相关域名
+# SOURCE: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/AliPay
+# NOTE: 由 Tools/sync_rules.py 按 Tools/sources.toml 生成，请勿直接手改正文
 # TOTAL: 21
 
 HOST-SUFFIX,alipay,direct

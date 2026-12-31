@@ -1,25 +1,12 @@
 # NAME: Google 全系服务
 # AUTHOR: blackmatrix7
-# REPO: https://github.com/blackmatrix7/ios_rule_script
-# SOURCE: https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/QuantumultX/Google
 # POLICY: proxy
-# DESC: Google 全系服务域名、IP 与 UA 代理（上游 Google.list 全量 + 本地补充域名）
-# NOTE: 上游全量 711 条 + 保留本地补充 34 条（含 YouTube/YouTube 系后缀等）
-# TOTAL: 745
-HOST,clientservices.googleapis.com,proxy
-HOST,crl.pki.goog,proxy
-HOST,fonts.googleapis.com,proxy
-HOST,fonts.gstatic.com,proxy
-HOST,lens.l.google.com,proxy
-HOST,mtalk.google.com,proxy
-HOST,ocsp.pki.goog,proxy
-HOST,redirector.c.bigcache.googleapis.com,proxy
-HOST,redirector.gvt1.com,proxy
-HOST,safebrowsing-cache.google.com,proxy
-HOST,safebrowsing.googleapis.com,proxy
-HOST,translate.googleapis.com,proxy
+# DESC: Google 全系服务域名、IP 与 UA 代理
+# SOURCE: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Google
+# NOTE: 本地补充的 34 条后缀（含 YouTube 系）已写入 extra；由 Tools/sync_rules.py 按 Tools/sources.toml 生成，请勿直接手改正文
+# TOTAL: 728
+
 HOST,voice.telephony.goog,proxy
-HOST,www.googleapis.com,proxy
 HOST-SUFFIX,0emm.com,proxy
 HOST-SUFFIX,1e100.net,proxy
 HOST-SUFFIX,1ucrs.com,proxy
@@ -642,10 +629,6 @@ HOST-SUFFIX,quiksee.com,proxy
 HOST-SUFFIX,recaptcha-cn.net,proxy
 HOST-SUFFIX,recaptcha.net,proxy
 HOST-SUFFIX,redhotlabs.com,proxy
-HOST-SUFFIX,redirector.gcpcdn.gvt1.com,proxy
-HOST-SUFFIX,redirector.gvt1.com,proxy
-HOST-SUFFIX,redirector.offline-maps.gvt1.com,proxy
-HOST-SUFFIX,redirector.snap.gvt1.com,proxy
 HOST-SUFFIX,registry.google,proxy
 HOST-SUFFIX,revolv.com,proxy
 HOST-SUFFIX,ridepenguin.com,proxy

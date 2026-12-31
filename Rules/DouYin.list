@@ -1,17 +1,17 @@
 # NAME: 抖音
 # AUTHOR: blackmatrix7
-# REPO: https://github.com/blackmatrix7/ios_rule_script
 # POLICY: direct
-# DESC: 抖音 / 字节跳动国内服务域名
-# NOTE: 补充抖音头像、评论图与 TNC 调度接口（zijieapi）等域名，统一走直连
+# DESC: 抖音 / 字节跳动国内服务域名，补充图片 CDN 与 TNC 调度接口直连
+# SOURCE: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/DouYin
+# NOTE: 本地补充的 21 条图片/CDN/TNC 后缀已写入 extra，上游更新不会覆盖；由 Tools/sync_rules.py 按 Tools/sources.toml 生成，请勿直接手改正文
 # TOTAL: 32
 
 HOST-SUFFIX,amemv.com,direct
 HOST-SUFFIX,bdurl.net,direct
 HOST-SUFFIX,bytecdn.cn,direct
 HOST-SUFFIX,bytecdn.com,direct
-HOST-SUFFIX,byteimg.com,direct
 HOST-SUFFIX,bytednsdoc.com,direct
+HOST-SUFFIX,byteimg.com,direct
 HOST-SUFFIX,bytemaimg.com,direct
 HOST-SUFFIX,douyin.com,direct
 HOST-SUFFIX,douyincdn.com,direct

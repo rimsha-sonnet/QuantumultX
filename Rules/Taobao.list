@@ -1,11 +1,11 @@
 # NAME: 阿里巴巴 / 淘宝 (Alibaba)
 # AUTHOR: blackmatrix7
-# REPO: https://github.com/blackmatrix7/ios_rule_script
-# SOURCE: https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/QuantumultX/Alibaba
 # POLICY: direct
-# DESC: 阿里全系服务（淘宝、天猫、1688、闲鱼、阿里云、高德、饿了么等）域名与 IP，直连
-# NOTE: 完整同步自上游 Alibaba.list，替代原淘宝子集
+# DESC: 阿里全系服务（淘宝、天猫、1688、阿里云、高德等），上游 Alibaba 全量直连
+# SOURCE: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Alibaba
+# NOTE: 由 Tools/sync_rules.py 按 Tools/sources.toml 生成，请勿直接手改正文
 # TOTAL: 1320
+
 HOST-SUFFIX,10029.com,direct
 HOST-SUFFIX,1688.com,direct
 HOST-SUFFIX,17lai.org,direct

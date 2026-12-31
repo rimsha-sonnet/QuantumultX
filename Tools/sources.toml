@@ -1,0 +1,237 @@
+# Quantumult X 分流规则来源与本地补丁声明
+# 由 Tools/sync_rules.py 读取生成 Rules/*.list（纯标准库 tomllib 解析，无需安装依赖）。
+#
+# 修改上游同步规则的本地定制时，请编辑对应条目的 extra / exclude / exclude_from，
+# 不要只手改生成的 Rules/*.list（下次同步会以上游 + 本文件声明重新生成）。
+#
+# extra / exclude 的每一项写为 "规则类型,匹配值"（不写策略列，策略统一取该条目的 policy）。
+# exclude_from 用于减去另一个 .list 文件中已存在的规则（如 OpenAI 减去 ChatGPT）。
+
+bm7_base_url = "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX"
+ls_base_url = "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release"
+
+# 不参与上游同步、完全由人工维护的 Rules/*.list 文件
+unmanaged_files = ["Muse.list", "ClaudeBlock.list"]
+
+[[list]]
+name = "WeChat.list"
+tag = "WeChat"
+policy = "direct"
+title = "微信"
+desc = "微信 / WeChat 相关域名与 UA"
+bm7 = "WeChat"
+ls = []
+exclude = []
+exclude_from = []
+extra = []
+
+[[list]]
+name = "QQ.list"
+tag = "QQ"
+policy = "direct"
+title = "腾讯 / QQ (Tencent)"
+desc = "腾讯全系服务（QQ、腾讯云、腾讯游戏与 CDN 等），上游 Tencent 全量直连"
+bm7 = "Tencent"
+ls = []
+exclude = []
+exclude_from = []
+extra = []
+
+[[list]]
+name = "Taobao.list"
+tag = "Taobao"
+policy = "direct"
+title = "阿里巴巴 / 淘宝 (Alibaba)"
+desc = "阿里全系服务（淘宝、天猫、1688、阿里云、高德等），上游 Alibaba 全量直连"
+bm7 = "Alibaba"
+ls = []
+exclude = []
+exclude_from = []
+extra = []
+
+[[list]]
+name = "AliPay.list"
+tag = "AliPay"
+policy = "direct"
+title = "支付宝"
+desc = "支付宝 / Alipay 相关域名"
+bm7 = "AliPay"
+ls = []
+exclude = []
+exclude_from = []
+extra = []
+
+[[list]]
+name = "DouYin.list"
+tag = "DouYin"
+policy = "direct"
+title = "抖音"
+desc = "抖音 / 字节跳动国内服务域名，补充图片 CDN 与 TNC 调度接口直连"
+bm7 = "DouYin"
+ls = []
+exclude = []
+exclude_from = []
+extra = ["HOST-SUFFIX,bdurl.net", "HOST-SUFFIX,bytecdn.cn", "HOST-SUFFIX,bytecdn.com", "HOST-SUFFIX,bytednsdoc.com", "HOST-SUFFIX,byteimg.com", "HOST-SUFFIX,bytemaimg.com", "HOST-SUFFIX,douyin.com", "HOST-SUFFIX,douyinliving.com", "HOST-SUFFIX,douyinvideo.net", "HOST-SUFFIX,idouyinpic.com", "HOST-SUFFIX,idouyinstatic.com", "HOST-SUFFIX,iesdouyin.com", "HOST-SUFFIX,iesdouyin.net", "HOST-SUFFIX,toutiaocdn.com", "HOST-SUFFIX,toutiaoimg.cn", "HOST-SUFFIX,toutiaoimg.com", "HOST-SUFFIX,toutiaoimg.net", "HOST-SUFFIX,toutiaostatic.com", "HOST-SUFFIX,zijieapi.com", "HOST-SUFFIX,zijieapi.net", "HOST-SUFFIX,zjcdn.com"]
+note = "本地补充的 21 条图片/CDN/TNC 后缀已写入 extra，上游更新不会覆盖"
+
+[[list]]
+name = "BiliBili.list"
+tag = "BiliBili"
+policy = "direct"
+title = "哔哩哔哩"
+desc = "哔哩哔哩 / Bilibili 相关域名与 UA"
+bm7 = "BiliBili"
+ls = []
+exclude = []
+exclude_from = []
+extra = []
+
+[[list]]
+name = "Apple.list"
+tag = "Apple"
+policy = "direct"
+title = "Apple 全球服务 + 私有网络直连"
+desc = "Apple 全球服务（上游全量）与局域网/路由器/私有地址直连"
+bm7 = "Apple"
+ls = ["private"]
+exclude = ["HOST-SUFFIX,akadns.net"]
+exclude_from = []
+extra = ["HOST-SUFFIX,icloud.com.edgekey.net"]
+note = "排除 Akamai 共享泛后缀 akadns.net（避免误直连非 Apple 域名）"
+
+[[list]]
+name = "X.list"
+tag = "X"
+policy = "proxy"
+title = "X"
+desc = "X（原 Twitter）+ SpaceXSI（原 xAI：Grok / Cursor 等）+ SpaceX / Starlink 服务"
+bm7 = "Twitter"
+ls = []
+exclude = []
+exclude_from = []
+extra = ["HOST,twitter.map.fastly.net", "HOST-SUFFIX,cursor-cdn.com", "HOST-SUFFIX,cursor.com", "HOST-SUFFIX,cursor.sh", "HOST-SUFFIX,cursorapi.com", "HOST-SUFFIX,cursorvm.com", "HOST-SUFFIX,grokbot.com", "HOST-SUFFIX,grokipedia.com", "HOST-SUFFIX,grokusercontent.com", "HOST-SUFFIX,spacex.ai", "HOST-SUFFIX,spacex.com", "HOST-SUFFIX,spacex.net", "HOST-SUFFIX,spacexsi.com", "HOST-SUFFIX,starlink.com", "HOST-SUFFIX,starlink.net", "HOST-SUFFIX,starlinkhardware.com", "HOST-SUFFIX,x.ai", "IP-ASN,13414", "IP-ASN,14593", "IP-CIDR,103.252.112.0/23", "IP-CIDR,103.252.114.0/23", "IP-CIDR,104.244.42.0/24", "IP-CIDR,104.244.44.0/24", "IP-CIDR,104.244.45.0/24", "IP-CIDR,104.244.46.0/24", "IP-CIDR,104.244.47.0/24", "IP-CIDR,188.64.224.0/21", "IP-CIDR,199.16.156.0/22", "IP-CIDR,199.16.156.0/23", "IP-CIDR,199.96.56.0/23", "IP-CIDR,202.160.128.0/24", "IP-CIDR,202.160.129.0/24", "IP-CIDR,202.160.130.0/24", "IP-CIDR,202.160.131.0/24", "IP-CIDR,64.63.0.0/18", "IP-CIDR,64.63.30.0/24", "IP-CIDR,64.63.31.0/24", "IP-CIDR,64.63.33.0/24", "IP-CIDR,64.63.46.0/24", "IP-CIDR,64.63.47.0/24", "IP-CIDR,64.63.49.0/24", "IP-CIDR,64.63.62.0/24", "IP-CIDR,64.63.63.0/24"]
+note = "本地补充的 SpaceXSI / SpaceX / Cursor 域名与 AS13414 / AS14593 网段已写入 extra"
+
+[[list]]
+name = "TikTok.list"
+tag = "TikTok"
+policy = "proxy"
+title = "TikTok"
+desc = "TikTok / CapCut / ByteDance 国际服务域名与 UA"
+bm7 = "TikTok"
+ls = []
+exclude = ["HOST-SUFFIX,snssdk.com"]
+exclude_from = []
+extra = []
+note = "排除 snssdk.com，统一由 DouYin.list 直连，避免冲突"
+
+[[list]]
+name = "Telegram.list"
+tag = "Telegram"
+policy = "proxy"
+title = "Telegram"
+desc = "Telegram 客户端 / MTProto / CDN 相关域名与 IP"
+bm7 = "Telegram"
+ls = ["telegramcidr"]
+exclude = []
+exclude_from = []
+extra = []
+
+[[list]]
+name = "Spotify.list"
+tag = "Spotify"
+policy = "proxy"
+title = "Spotify"
+desc = "Spotify 音乐流媒体相关域名与 IP"
+bm7 = "Spotify"
+ls = []
+exclude = []
+exclude_from = []
+extra = []
+
+[[list]]
+name = "Netflix.list"
+tag = "Netflix"
+policy = "proxy"
+title = "Netflix"
+desc = "Netflix 流媒体相关域名与 IP"
+bm7 = "Netflix"
+ls = []
+exclude = []
+exclude_from = []
+extra = []
+
+[[list]]
+name = "Instagram.list"
+tag = "Instagram"
+policy = "proxy"
+title = "Instagram"
+desc = "Instagram 相关域名"
+bm7 = "Instagram"
+ls = []
+exclude = []
+exclude_from = []
+extra = []
+
+[[list]]
+name = "ChatGPT.list"
+tag = "ChatGPT"
+policy = "proxy"
+title = "ChatGPT"
+desc = "ChatGPT 专用域名（上游 OpenAI 中无独立目录，手工维护该子集）"
+bm7 = ""
+ls = []
+exclude = []
+exclude_from = []
+extra = ["HOST,chat.openai.com.cdn.cloudflare.net", "HOST-SUFFIX,chatgpt.com", "HOST-SUFFIX,chatgpt.livekit.cloud", "HOST-SUFFIX,oaistatic.com", "HOST-SUFFIX,oaiusercontent.com"]
+note = "手工维护子集，OpenAI.list 会通过 exclude_from 自动减去这里的条目"
+
+[[list]]
+name = "OpenAI.list"
+tag = "OpenAI"
+policy = "proxy"
+title = "OpenAI"
+desc = "OpenAI API / 平台 / 认证与依赖域名"
+bm7 = "OpenAI"
+ls = []
+exclude = []
+exclude_from = ["ChatGPT.list"]
+extra = []
+note = "已通过 exclude_from 减去 ChatGPT.list 中的专用域名，避免重复"
+
+[[list]]
+name = "Gemini.list"
+tag = "Gemini"
+policy = "proxy"
+title = "Gemini"
+desc = "Google Gemini / Bard / DeepMind 等 AI 服务"
+bm7 = "Gemini"
+ls = []
+exclude = []
+exclude_from = []
+extra = []
+
+[[list]]
+name = "YouTube.list"
+tag = "YouTube"
+policy = "proxy"
+title = "YouTube"
+desc = "YouTube / YouTube Music / googlevideo 等视频服务"
+bm7 = "YouTube"
+ls = []
+exclude = []
+exclude_from = []
+extra = []
+
+[[list]]
+name = "Google.list"
+tag = "Google"
+policy = "proxy"
+title = "Google 全系服务"
+desc = "Google 全系服务域名、IP 与 UA 代理"
+bm7 = "Google"
+ls = []
+exclude = []
+exclude_from = []
+extra = ["HOST-SUFFIX,android-x86.org", "HOST-SUFFIX,androidapksfree.com", "HOST-SUFFIX,blogspot.cat", "HOST-SUFFIX,ggpht.com", "HOST-SUFFIX,google.ac", "HOST-SUFFIX,google.af", "HOST-SUFFIX,google.ai", "HOST-SUFFIX,google.com.nf", "HOST-SUFFIX,google.eu", "HOST-SUFFIX,google.gp", "HOST-SUFFIX,google.hk", "HOST-SUFFIX,google.it.ao", "HOST-SUFFIX,google.mx", "HOST-SUFFIX,google.tk", "HOST-SUFFIX,google.us", "HOST-SUFFIX,google.vn", "HOST-SUFFIX,googleartproject.com", "HOST-SUFFIX,googlechinawebmaster.com", "HOST-SUFFIX,googlegroups.com", "HOST-SUFFIX,googlehosted.com", "HOST-SUFFIX,googleideas.com", "HOST-SUFFIX,googleinsidesearch.com", "HOST-SUFFIX,googlevideo.com", "HOST-SUFFIX,googleweblight.com", "HOST-SUFFIX,googlezip.net", "HOST-SUFFIX,gvt1.com", "HOST-SUFFIX,translate.goog", "HOST-SUFFIX,usercontent.goog", "HOST-SUFFIX,youtube-nocookie.com", "HOST-SUFFIX,youtube.com", "HOST-SUFFIX,youtubeeducation.com", "HOST-SUFFIX,youtubegaming.com", "HOST-SUFFIX,youtubekids.com", "HOST-SUFFIX,ytimg.com"]
+note = "本地补充的 34 条后缀（含 YouTube 系）已写入 extra"

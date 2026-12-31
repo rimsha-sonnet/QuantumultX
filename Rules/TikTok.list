@@ -1,9 +1,9 @@
 # NAME: TikTok
 # AUTHOR: blackmatrix7
-# REPO: https://github.com/blackmatrix7/ios_rule_script
 # POLICY: proxy
-# DESC: TikTok / CapCut / ByteDance 国际服务域名、IP 与 UA（代理）
-# NOTE: snssdk.com 为抖音/TikTok 共享 SDK 域名，统一由 DouYin.list 直连，避免双份规则冲突
+# DESC: TikTok / CapCut / ByteDance 国际服务域名与 UA
+# SOURCE: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/TikTok
+# NOTE: 排除 snssdk.com，统一由 DouYin.list 直连，避免冲突；由 Tools/sync_rules.py 按 Tools/sources.toml 生成，请勿直接手改正文
 # TOTAL: 34
 
 HOST,lf16-effectcdn.byteeffecttos-g.com,proxy

@@ -1,14 +1,13 @@
 # NAME: Netflix
 # AUTHOR: blackmatrix7
-# REPO: https://github.com/blackmatrix7/ios_rule_script
-# UPDATED: 2025-06-06 09:16:54
 # POLICY: proxy
 # DESC: Netflix 流媒体相关域名与 IP
-# TOTAL: 1158
+# SOURCE: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Netflix
+# NOTE: 由 Tools/sync_rules.py 按 Tools/sources.toml 生成，请勿直接手改正文
+# TOTAL: 1157
 
 HOST,e13252.dscg.akamaiedge.net,proxy
 HOST,h-netflix.online-metrix.net,proxy
-HOST,netflix.com.edgesuite.net,proxy
 HOST-SUFFIX,cookielaw.org,proxy
 HOST-SUFFIX,fast.com,proxy
 HOST-SUFFIX,flxvpn.net,proxy
@@ -39,12 +38,11 @@ HOST-SUFFIX,nflxso.net,proxy
 HOST-SUFFIX,nflxvideo.net,proxy
 HOST-SUFFIX,onetrust.com,proxy
 HOST-SUFFIX,us-west-2.amazonaws.com,proxy
-HOST-WILDCARD,netflixdnstest*.com,proxy
 HOST-KEYWORD,apiproxy-device-prod-nlb-,proxy
 HOST-KEYWORD,dualstack.apiproxy-,proxy
 HOST-KEYWORD,dualstack.ichnaea-web-,proxy
 HOST-KEYWORD,netflixdnstest,proxy
-USER-AGENT,Argo*,proxy
+HOST-WILDCARD,netflixdnstest*.com,proxy
 IP-CIDR,103.87.204.0/22,proxy,no-resolve
 IP-CIDR,107.23.255.0/26,proxy,no-resolve
 IP-CIDR,108.128.160.0/23,proxy,no-resolve
@@ -1164,3 +1162,4 @@ IP6-CIDR,2607:fb10::/32,proxy,no-resolve
 IP6-CIDR,2620:10c:7000::/44,proxy,no-resolve
 IP6-CIDR,2a00:86c0::/32,proxy,no-resolve
 IP6-CIDR,2a03:5640::/32,proxy,no-resolve
+USER-AGENT,Argo*,proxy

@@ -1,28 +1,19 @@
 # NAME: 微信
 # AUTHOR: blackmatrix7
-# REPO: https://github.com/blackmatrix7/ios_rule_script
 # POLICY: direct
-# DESC: 微信 / Weixin / WeChat 相关域名与 UA
-# TOTAL: 43
+# DESC: 微信 / WeChat 相关域名与 UA
+# SOURCE: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/WeChat
+# NOTE: 由 Tools/sync_rules.py 按 Tools/sources.toml 生成，请勿直接手改正文
+# TOTAL: 33
 
 HOST,apd-pcdnwxlogin.teg.tencent-cloud.net,direct
 HOST,btrace.qq.com,direct
-HOST,dl.wechat.com,direct
 HOST,dldir1.qq.com,direct
-HOST,sgfindershort.wechat.com,direct
-HOST,sgilinkshort.wechat.com,direct
-HOST,sglong.wechat.com,direct
-HOST,sgminorshort.wechat.com,direct
-HOST,sgquic.wechat.com,direct
-HOST,sgshort.wechat.com,direct
 HOST,slife.xy-asia.com,direct
 HOST,soup.v.qq.com,direct
-HOST,tencentmap.wechat.com,direct
 HOST,vweixinf.tc.qq.com,direct
 HOST,weixin110.qq.com,direct
 HOST,wup.imtt.qq.com,direct
-HOST,wx.tenpay.com,direct
-HOST,wxapp.tc.qq.com,direct
 HOST-SUFFIX,iot-tencent.com,direct
 HOST-SUFFIX,lbs.gtimg.com,direct
 HOST-SUFFIX,map.qq.com,direct
@@ -45,6 +36,6 @@ HOST-SUFFIX,wx.qq.com,direct
 HOST-SUFFIX,wxapp.tc.qq.com,direct
 HOST-SUFFIX,wxs.qq.com,direct
 HOST-SUFFIX,yun-hl.3g.qq.com,direct
+IP-ASN,132203,direct,no-resolve
 USER-AGENT,MicroMessenger*,direct
 USER-AGENT,WeChat*,direct
-IP-ASN,132203,direct

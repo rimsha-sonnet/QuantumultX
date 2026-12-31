@@ -1,14 +1,11 @@
 # NAME: YouTube
 # AUTHOR: blackmatrix7
-# REPO: https://github.com/blackmatrix7/ios_rule_script
-# UPDATED: 2025-06-06 09:15:10
 # POLICY: proxy
 # DESC: YouTube / YouTube Music / googlevideo 等视频服务
-# TOTAL: 196
+# SOURCE: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/YouTube
+# NOTE: 由 Tools/sync_rules.py 按 Tools/sources.toml 生成，请勿直接手改正文
+# TOTAL: 193
 
-HOST,music.youtube.com,proxy
-HOST,youtubei.googleapis.com,proxy
-HOST,yt3.ggpht.com,proxy
 HOST-SUFFIX,ggpht.cn,proxy
 HOST-SUFFIX,ggpht.com,proxy
 HOST-SUFFIX,googlevideo.com,proxy
@@ -188,17 +185,17 @@ HOST-SUFFIX,youtubekids.com,proxy
 HOST-SUFFIX,youtubemobilesupport.com,proxy
 HOST-SUFFIX,yt.be,proxy
 HOST-SUFFIX,ytimg.com,proxy
+HOST-KEYWORD,youtube,proxy
 HOST-WILDCARD,youtube.*,proxy
 HOST-WILDCARD,youtube.*.*,proxy
 HOST-WILDCARD,youtube.com.*,proxy
-HOST-KEYWORD,youtube,proxy
-USER-AGENT,*YouTubeMusic*,proxy
-USER-AGENT,*com.google.ios.youtubemusic*,proxy
-USER-AGENT,*youtube*,proxy
-USER-AGENT,YouTube*,proxy
-USER-AGENT,YouTubeMusic*,proxy
-USER-AGENT,com.google.ios.youtube*,proxy
-USER-AGENT,com.google.ios.youtubemusic*,proxy
 IP-CIDR,172.110.32.0/21,proxy,no-resolve
 IP-CIDR,216.73.80.0/20,proxy,no-resolve
 IP6-CIDR,2620:120:e000::/40,proxy,no-resolve
+USER-AGENT,*com.google.ios.youtubemusic*,proxy
+USER-AGENT,*youtube*,proxy
+USER-AGENT,*YouTubeMusic*,proxy
+USER-AGENT,com.google.ios.youtube*,proxy
+USER-AGENT,com.google.ios.youtubemusic*,proxy
+USER-AGENT,YouTube*,proxy
+USER-AGENT,YouTubeMusic*,proxy

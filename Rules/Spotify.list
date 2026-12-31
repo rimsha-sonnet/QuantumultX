@@ -1,9 +1,9 @@
 # NAME: Spotify
 # AUTHOR: blackmatrix7
-# REPO: https://github.com/blackmatrix7/ios_rule_script
-# UPDATED: 2025-06-06 09:16:55
 # POLICY: proxy
-# DESC: Spotify 音乐流媒体相关域名与 UA
+# DESC: Spotify 音乐流媒体相关域名与 IP
+# SOURCE: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Spotify
+# NOTE: 由 Tools/sync_rules.py 按 Tools/sources.toml 生成，请勿直接手改正文
 # TOTAL: 30
 
 HOST,audio4-ak-spotify-com.akamaized.net,proxy
@@ -33,6 +33,6 @@ HOST-SUFFIX,spotifynewsroom.jp,proxy
 HOST-SUFFIX,spotilocal.com,proxy
 HOST-SUFFIX,tospotify.com,proxy
 HOST-KEYWORD,spotify,proxy
-USER-AGENT,Spotify*,proxy
 IP-CIDR,104.154.127.126/32,proxy,no-resolve
 IP-CIDR,35.186.224.47/32,proxy,no-resolve
+USER-AGENT,Spotify*,proxy

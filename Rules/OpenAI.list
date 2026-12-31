@@ -1,10 +1,9 @@
 # NAME: OpenAI
 # AUTHOR: blackmatrix7
-# REPO: https://github.com/blackmatrix7/ios_rule_script
-# UPDATED: 2025-06-06 09:20:00
 # POLICY: proxy
 # DESC: OpenAI API / 平台 / 认证与依赖域名
-# NOTE: blackmatrix7 OpenAI 规则（已移除 ChatGPT 专用子集，避免重复）
+# SOURCE: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/OpenAI
+# NOTE: 已通过 exclude_from 减去 ChatGPT.list 中的专用域名，避免重复；由 Tools/sync_rules.py 按 Tools/sources.toml 生成，请勿直接手改正文
 # TOTAL: 30
 
 HOST,browser-intake-datadoghq.com,proxy
@@ -36,4 +35,4 @@ HOST-SUFFIX,turn.livekit.cloud,proxy
 HOST-KEYWORD,openai,proxy
 IP-CIDR,24.199.123.28/32,proxy,no-resolve
 IP-CIDR,64.23.132.171/32,proxy,no-resolve
-IP-ASN,20473,proxy
+IP-ASN,20473,proxy,no-resolve

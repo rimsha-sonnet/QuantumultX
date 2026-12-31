@@ -1,6 +1,6 @@
 # Quantumult X 配置
 
-自用的 Quantumult X 配置仓库，包含按服务拆分的远程分流规则、YouTube 去广告与后台播放脚本，以及 Loyalsoldier 规则转换工具。
+自用的 Quantumult X 配置仓库，包含按服务拆分的远程分流规则、YouTube 去广告与后台播放脚本，以及规则同步与离线校验工具。
 
 ## 仓库结构
 
@@ -35,7 +35,10 @@ QuanX/
 │   ├── yt-auto-request.js      YouTube 请求体处理
 │   └── yt-auto-response.js     YouTube 响应体处理
 ├── Tools/
-│   └── convert_loyalsoldier.py Loyalsoldier Clash 规则转换为 QX 规则
+│   ├── sources.toml            上游来源与本地补丁声明（同步唯一数据源）
+│   ├── sync_rules.py           按 sources.toml 同步生成 Rules/*.list
+│   ├── validate.py             离线一致性、安全与 MITM 覆盖校验
+│   └── convert_loyalsoldier.py 独立导出 Loyalsoldier 规则到指定目录（不修改 Rules/）
 ├── pyproject.toml              uv 项目配置，Python >= 3.13
 └── uv.lock                     uv 依赖锁文件
 ```
@@ -103,34 +106,49 @@ YouTube 脚本需要 MITM 才能处理请求：
 
 > 注意：新版 YouTube app 的播放流会改用 `initplayback` 的 UMP/SABR 响应，部分内容由服务端加密返回。此时脚本只能继续拦截可识别的广告端点，无法保证去除所有内嵌广告；如 app 仍保留少量广告，属于当前播放流的限制。
 
-## 转换工具
+## 规则来源与自动同步
 
-`Tools/convert_loyalsoldier.py` 将 Loyalsoldier 的 Clash YAML 规则转换为 Quantumult X 规则，并默认合并到现有服务文件：
+分流规则分为两类维护方式，归属声明在 [`Tools/sources.toml`](Tools/sources.toml) 中：
 
-| 源规则 | 目标文件 |
-|--------|----------|
-| `private` / `apple` / `icloud` | `Rules/Apple.list` |
-| `telegramcidr` | `Rules/Telegram.list` |
+- **托管同步规则**（`[[list]]` 中的 18 个文件）：由 `Tools/sync_rules.py` 按声明从上游生成，并在生成时合并本地补丁。**不要直接手改这些文件的正文**，否则下次同步会被覆盖。
+  - `extra`：本地固定追加的规则（写 `"规则类型,匹配值"`，不写策略列），例如抖音的图片 CDN / `zijieapi.com`、X 的 SpaceX / SpaceXSI / Cursor 域名与 ASN 网段。
+  - `exclude`：强制排除的上游规则（例如 `Apple.list` 排除 `akadns.net`、`TikTok.list` 排除 `snssdk.com`）。
+  - `exclude_from`：从本文件中减去另一个 `.list` 的条目（例如 `OpenAI.list` 自动减去 `ChatGPT.list`）。
+  - 策略统一取该条目声明的 `policy`，所有 `IP-CIDR` / `IP6-CIDR` / `IP-ASN` 自动生成时带 `no-resolve`，`# TOTAL` 自动计算，同文件内被父后缀覆盖的冗余子域自动去重。
+  - `tag` 与 `QuanX.conf` 中的远程引用保持一致，修改规则时请保持 `tag` 不变（见下方说明）。
+- **人工维护规则**（`unmanaged_files`）：`Muse.list` 与 `ClaudeBlock.list` 完全手工维护，同步脚本永远不会改动它们。另外 `ChatGPT.list` 在 `[[list]]` 中通过固定 `extra` 维护 5 条专用子集（上游无独立 ChatGPT 目录）。
 
-使用 uv 运行：
+常用命令（Python >= 3.13，只用标准库，无需安装依赖）：
 
 ```bash
-uv sync
-uv run python Tools/convert_loyalsoldier.py --source-dir /tmp
+# 1. 预览上游最新规则带来的变化（不修改任何文件）
+python3 Tools/sync_rules.py --check
+
+# 2. 执行同步，写入 Rules/*.list
+python3 Tools/sync_rules.py
+
+# 3. 只同步指定的某几个文件（支持 tag 或文件名）
+python3 Tools/sync_rules.py --only DouYin,X
+
+# 4. 离线重放（从本地目录读取上游缓存，用于测试或离线环境）
+#    目录结构为 DIR/bm7/<上游名>/<上游名>.list 与 DIR/ls/<规则名>.txt
+python3 Tools/sync_rules.py --source-dir /path/to/sources
+
+# 5. 离线全量校验（每次修改后、提交前必跑）
+python3 Tools/validate.py
 ```
 
-如果 `uv` 用户缓存不可写，可使用项目内缓存：
+**安全保护机制**：
+- 上游文件拉取失败、HTTP 非 200、解析出 0 条规则时立即中止，不修改任何文件。
+- 单个文件的“非冗余规则减少超过 50%”时中止并提示（防止上游异常删减直接推上手机），如确认上游属正常大幅清理，人工核实后再加 `--allow-shrink` 执行。
+- 脚本是幂等的：上游未变化时重复执行 `sync_rules.py` 不会产生任何 diff。
+
+### 独立导出 Loyalsoldier 规则（辅助排查用）
+
+`Tools/convert_loyalsoldier.py` 只把 Loyalsoldier 规则**独立导出到指定目录**，不会写入或合并到 `Rules/`（避免污染已生成的规则文件）：
 
 ```bash
-UV_CACHE_DIR=.uv-cache uv sync
-UV_CACHE_DIR=.uv-cache uv run python Tools/convert_loyalsoldier.py --source-dir /tmp
-```
-
-也可直接使用虚拟环境：
-
-```bash
-source .venv/bin/activate
-python Tools/convert_loyalsoldier.py --source-dir /tmp
+python3 Tools/convert_loyalsoldier.py --only private,telegramcidr --out-dir /tmp/qx-ls-export
 ```
 
 ## 配置要点
@@ -142,16 +160,26 @@ python Tools/convert_loyalsoldier.py --source-dir /tmp
 - `excluded_routes` 排除常见私有网段，避免本地回环和局域网流量进入代理。
 - `dns_exclusion_list` 对运营商认证、银行认证、mDNS 等域名禁用占位 IP（198.18.0.0/15）映射，改用真实 DNS 解析。
 
-## 更新规则
+## 更新规则与手机端生效
 
-Quantumult X 会按 `[filter_remote]` 自动更新远程规则。手动更新时，在 QX 中刷新对应规则即可。
+### 仓库侧怎么改
 
-如需修改规则：
+1. **更新上游分流规则**：跑 `python3 Tools/sync_rules.py`（或先 `--check` 预览），然后 `python3 Tools/validate.py` 确认全绿。
+2. **调整某个服务的本地补充/排除域名**：编辑 `Tools/sources.toml` 中对应条目的 `extra` / `exclude`，再跑 `python3 Tools/sync_rules.py` 生成正文。
+3. **修改人工维护内容**（`Muse.list`、`ClaudeBlock.list`、`QuanX.conf` 的 `[filter_local]`、`Rewrites/YouTube.conf` 与 `Scripts/`）：直接改对应文件；修改 `.list` 时注意保持 `IP-CIDR` 带 `no-resolve` 并同步 `# TOTAL`（`validate.py` 会检查）。
+4. **校验与提交**：运行 `python3 Tools/validate.py` 通过后提交并推送到 `main`（`QuanX.conf` 须保持不含真实节点、订阅地址与证书）。建议把“上游规则同步”与“YouTube 脚本改动”分成不同的提交，出问题时可以单独 `git revert`。
 
-1. 修改对应的 `Rules/*.list`。
-2. 保留现有格式：规则类型,匹配值,策略（`IP-CIDR` / `IP6-CIDR` 规则末尾统一带 `no-resolve`，避免域名请求额外触发本地 DNS 解析）。
-3. 更新文件头部的 `# TOTAL`。
-4. 提交并推送到 `main`。
+### 手机端生效清单
+
+仓库推送后，手机上的 Quantumult X 不会立刻变化，按改动范围操作：
+
+1. **只改了 `Rules/*.list`**：进入 QX 过滤器/远程资源列表，手动刷新对应的 tag（如 `DouYin`、`X`）。默认自动更新间隔为 24 小时，手动刷新可立即生效。
+2. **改了 `QuanX.conf`（新增/删除/排序远程引用、`[filter_local]`、`[mitm]` 等）**：
+   - 在 QX 中更新远程配置（拉取最新 `QuanX.conf`）。
+   - **删除远程引用需手动清理旧条目**：从 `QuanX.conf` 移除某个远程规则后，已添加进 QX 列表的旧 tag 不会自动消失，需在过滤器列表手动左滑删除。
+   - **不要随意修改已有 `tag` 名**：修改 tag 会导致 QX 新增一个新条目并残留旧条目。`Tools/validate.py` 会检查 `tag` 与 `sources.toml` 保持一致。
+   - 改动 `[mitm] hostname` 后，如证书已安装信任，重开 QX 开关即可。
+3. **改了 `Rewrites/YouTube.conf` 或 `Scripts/yt-auto-*.js`**：刷新 QX 里的 `YouTube` 远程重写；如改了 `QuanX.conf` 中的 `rewrite_remote` 配置需更新主配置；然后把 YouTube App 从后台彻底划掉重新打开（脚本配置与播放会话有缓存）。
 
 ## 隐私说明
 

@@ -1,11 +1,11 @@
 # NAME: 腾讯 / QQ (Tencent)
 # AUTHOR: blackmatrix7
-# REPO: https://github.com/blackmatrix7/ios_rule_script
-# SOURCE: https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/QuantumultX/Tencent
 # POLICY: direct
-# DESC: 腾讯全系服务（QQ、微信游戏、腾讯云、腾讯游戏与 CDN 等）域名、IP 与 UA，直连
-# NOTE: 完整同步自上游 Tencent.list，替代原 QQ 子集
+# DESC: 腾讯全系服务（QQ、腾讯云、腾讯游戏与 CDN 等），上游 Tencent 全量直连
+# SOURCE: https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX/Tencent
+# NOTE: 由 Tools/sync_rules.py 按 Tools/sources.toml 生成，请勿直接手改正文
 # TOTAL: 2523
+
 HOST-SUFFIX,001dl.cn,direct
 HOST-SUFFIX,002dl.cn,direct
 HOST-SUFFIX,003dl.cn,direct
