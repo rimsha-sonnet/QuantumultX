@@ -34,5 +34,5 @@ HOST-SUFFIX,spotilocal.com,proxy
 HOST-SUFFIX,tospotify.com,proxy
 HOST-KEYWORD,spotify,proxy
 USER-AGENT,Spotify*,proxy
-IP-CIDR,104.154.127.126/32,proxy
-IP-CIDR,35.186.224.47/32,proxy
+IP-CIDR,104.154.127.126/32,proxy,no-resolve
+IP-CIDR,35.186.224.47/32,proxy,no-resolve

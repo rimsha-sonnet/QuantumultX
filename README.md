@@ -74,7 +74,7 @@ YouTube 脚本需要 MITM 才能处理请求：
 1. 直连服务：微信、腾讯全系（Tencent）、阿里全系（Alibaba）、支付宝、抖音、哔哩哔哩、Apple 全球（不区分地区）与私有网络。
 2. 海外代理服务：X、TikTok、Telegram、Spotify、Netflix、Instagram、ChatGPT、OpenAI、Muse。
 3. Google 系：Gemini、YouTube 在前，Google 泛匹配在后。
-4. 本地兜底：私有 IP、YouTube 关键域名、`geoip, cn` 直连、`final, proxy`。
+4. 本地兜底：本地/保留网段 IP（127/8、169.254/16、224/4 及对应 IPv6 段）直连，`browserleaks` 测试域名代理，`geoip, cn` 国内 IP 直连，`final, proxy` 其余走代理。
 
 规则来源：
 
@@ -149,7 +149,7 @@ Quantumult X 会按 `[filter_remote]` 自动更新远程规则。手动更新时
 如需修改规则：
 
 1. 修改对应的 `Rules/*.list`。
-2. 保留现有格式：规则类型,匹配值,策略。
+2. 保留现有格式：规则类型,匹配值,策略（`IP-CIDR` / `IP6-CIDR` 规则末尾统一带 `no-resolve`，避免域名请求额外触发本地 DNS 解析）。
 3. 更新文件头部的 `# TOTAL`。
 4. 提交并推送到 `main`。
 

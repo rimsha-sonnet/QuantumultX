@@ -34,6 +34,6 @@ HOST-SUFFIX,sentry.io,proxy
 HOST-SUFFIX,stripe.com,proxy
 HOST-SUFFIX,turn.livekit.cloud,proxy
 HOST-KEYWORD,openai,proxy
-IP-CIDR,24.199.123.28/32,proxy
-IP-CIDR,64.23.132.171/32,proxy
+IP-CIDR,24.199.123.28/32,proxy,no-resolve
+IP-CIDR,64.23.132.171/32,proxy,no-resolve
 IP-ASN,20473,proxy
