@@ -1,7 +1,7 @@
 # NAME: Claude Code 服务封禁
 # POLICY: reject
 # DESC: 封禁 Claude Code（及 Claude 网页/App）核心 API、登录认证、更新下载与遥测服务
-# SOURCE: Claude Code 官方 network-config 文档 + Anthropic 官方 ip-addresses 文档 + AS399358 宣告前缀
+# SOURCE: Claude Code network-config 文档 + Anthropic ip-addresses 文档 + AS399358 宣告前缀
 # NOTE: 不含 hcaptcha/github/npm 等公共基础设施域名；不含 Cloudflare / Google Cloud 共享 IP 段（防误伤）
 # NOTE: 需放在 [filter_remote] 最前面，确保优先于其他规则命中 reject
 # TOTAL: 11
