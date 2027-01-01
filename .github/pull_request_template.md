@@ -1,28 +1,20 @@
-## 变更说明 (Summary)
-<!-- 简要描述这个 PR 解决了什么问题，或新增了什么功能 -->
+## 变更说明
 
-## 关联 Issue (Related Issues)
-<!-- 使用 Fixes #123 或 Closes #123 可在 PR 合并后自动关闭对应 Issue -->
-Closes #
+<!-- 简要说明这个 PR 改了什么、为什么改 -->
 
-## 变更类型 (Type of Change)
-<!-- 请在对应的方括号内填入 x -->
-- [ ] Bug 修复 (`fix`)
-- [ ] 新功能 (`feat`)
-- [ ] 重构 / 代码优化 (`refactor`)
-- [ ] 性能提升 (`perf`)
-- [ ] 文档更新 (`docs`)
-- [ ] 构建 / CI / 依赖调整 (`chore` / `ci`)
-- [ ] 破坏性变更 (`BREAKING CHANGE` - 会导致现有功能或 API 不兼容)
+## 变更范围
 
-## 测试与验证 (Testing)
-<!-- 描述你是如何测试这些改动的，以及是否需要附上截图/录屏（尤其是 UI 改动） -->
-- [ ] 已在本地通过单元测试 / 集成测试
-- [ ] 已在本地手动验证核心路径
-- [ ] （前端改动）已附上前后对比截图或录屏
+- [ ] 规则文件 `Rules/*.list`（托管文件应改 `Tools/sources.toml` 后运行 `python3 Tools/sync_rules.py`，不要手改正文）
+- [ ] 主配置 `QuanX.conf`（`[filter_local]`、`[mitm]`、`[dns]` 等）
+- [ ] YouTube 重写与脚本（`Rewrites/YouTube.conf`、`Scripts/`）
+- [ ] 工具 / CI / 文档（`Tools/`、`.github/`、`README.md`）
 
-## 自查清单 (Checklist)
-- [ ] 代码符合项目的代码规范（Lint / Format 检查通过）
-- [ ] 已补充必要的注释或更新了相关文档
-- [ ] 本次改动未引入无关的文件或调试代码（如 `console.log` / 临时测试文件）
-- [ ] 已自行通读过一次 Diff
+## 自查清单
+
+- [ ] 已在本地运行 `python3 Tools/validate.py` 通过
+- [ ] 已运行 `python3 -m unittest discover -s Tools/tests -v` 通过（涉及 `Tools/` 时必跑）
+- [ ] 若改动托管规则文件，已先更新 `Tools/sources.toml`，正文由 `sync_rules.py` 生成且 `# TOTAL` 正确
+- [ ] `filter_remote` 已有条目的 `tag` 保持不变；若删除或改名 tag，已在 PR 中说明需要在 QX App 手动删除旧条目
+- [ ] `IP-CIDR` / `IP6-CIDR` / `IP-ASN` 规则均带有 `no-resolve`
+- [ ] YouTube 重写涉及的域名均已被 `[mitm] hostname` 覆盖，且未改动字幕相关逻辑
+- [ ] `QuanX.conf` 未包含真实的节点信息、订阅地址、证书 `passphrase` 或 `p12`（公开仓库安全红线）
