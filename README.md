@@ -38,7 +38,12 @@ QuanX/
 │   ├── sources.toml            上游来源与本地补丁声明（同步唯一数据源）
 │   ├── sync_rules.py           按 sources.toml 同步生成 Rules/*.list
 │   ├── validate.py             离线一致性、安全与 MITM 覆盖校验
-│   └── convert_loyalsoldier.py 独立导出 Loyalsoldier 规则到指定目录（不修改 Rules/）
+│   ├── open_sync_pr.sh         把规则变更推到固定分支并创建/更新 PR（绝不直推 main）
+│   ├── convert_loyalsoldier.py 独立导出 Loyalsoldier 规则到指定目录（不修改 Rules/）
+│   └── tests/                  纯离线单元测试（同步、转换与 PR 脚本）
+├── .github/workflows/
+│   ├── validate.yml            push / PR 时自动运行离线校验与工具测试（不联网）
+│   └── sync-upstream.yml       每周定时（及手动）同步上游规则并自动开 PR
 ├── pyproject.toml              uv 项目配置，Python >= 3.13
 └── uv.lock                     uv 依赖锁文件
 ```
@@ -136,6 +141,9 @@ python3 Tools/sync_rules.py --source-dir /path/to/sources
 
 # 5. 离线全量校验（每次修改后、提交前必跑）
 python3 Tools/validate.py
+
+# 6. 运行工具离线单元测试（不联网、不修改仓库 Rules/）
+python3 -m unittest discover -s Tools/tests -v
 ```
 
 **安全保护机制**：
@@ -150,6 +158,47 @@ python3 Tools/validate.py
 ```bash
 python3 Tools/convert_loyalsoldier.py --only private,telegramcidr --out-dir /tmp/qx-ls-export
 ```
+
+## 自动校验与定时上游同步（GitHub Actions）
+
+仓库配了两个互不依赖的 workflow：
+
+### 1. `Validate`（`.github/workflows/validate.yml`）
+
+- **触发时机**：推送到 `main`、任何 Pull Request、或在 Actions 页面手动触发。
+- **做什么**：在 Python 3.13 环境下运行 `python3 Tools/validate.py`、`python3 -m unittest discover -s Tools/tests -v` 以及 `bash -n Tools/open_sync_pr.sh`。
+- **特点**：`permissions: contents: read` 只读权限，全程不访问上游规则网站，即使第三方上游故障也不影响校验结果。
+- 改 `tag`、删漏 `# TOTAL`、IP 规则漏 `no-resolve`、跨文件策略冲突、MITM 漏配、误提交订阅/证书凭证等问题都会被直接拦下。
+
+### 2. `Sync Upstream Rules`（`.github/workflows/sync-upstream.yml`）
+
+- **触发时机**：每周一北京时间 **10:23**（UTC `02:23`）自动运行；也可随时在 GitHub 网页 **Actions → Sync Upstream Rules → Run workflow** 手动触发。
+- **执行流程**：
+  1. 在默认分支 `main` 最新代码上运行 `python3 Tools/sync_rules.py`。
+  2. 依次跑离线校验 `validate.py` 和工具单元测试——如果生成结果有问题，工作流直接失败，**不会创建 PR**。
+  3. 由 `Tools/open_sync_pr.sh` 把变更推送到固定分支 `auto/sync-upstream`，并用 `GITHUB_TOKEN` 创建（或原地更新已存在的）Pull Request 到 `main`。
+- **安全约束**：
+  - **绝不直接推送到 `main`**，只写入专用的 `auto/sync-upstream` 分支。
+  - **只提交 `Rules/` 下的变更**（脚本有分支名校验、禁止 `SYNC_BRANCH == BASE_BRANCH`、只 `commit -- Rules/` 多重限制）。
+  - **上游没变化时完全静默**：不推空提交、不开空 PR。
+  - **未合并的 PR 不堆积**：下周同步时直接强制刷新 `auto/sync-upstream` 分支并更新原 PR，不会每周新建一堆分支和 PR。
+  - **防误删保护**：若某文件非冗余规则减少超 50%，同步直接中止，不会生成 PR；确认上游属正常大清理时，手动运行工作流可勾选 `allow_shrink` 输入项。
+  - **PR 上的 CI 检查**：因为 GitHub 默认限制 `GITHUB_TOKEN` 推送后自动触发其他事件，机器人开完 PR 后会显式通过 `workflow_dispatch` 触发一次 `Validate`，让离线校验结果出现在 PR 的检查记录里。
+- **合并与回滚**：
+  - 人工查看 PR 里的 `diff` 和变更统计（`+新增 / -移除` 及样例行）确认无误后再合并；合并后按「手机端生效清单」刷新对应远程规则即可。
+  - 如果上游某次更新带入了不想要的新域名，想永久排除：在 `Tools/sources.toml` 对应条目的 `exclude` 里加一行再同步，不要只改 `.list` 正文（否则下次同步还会拉回来）。
+
+### 首次启用前需要勾选一项 GitHub 仓库设置
+
+GitHub 仓库**默认可能关闭**“允许 Actions 创建 PR”选项。为了让每周同步机器人能自动开 PR，请确认勾选一次：
+
+1. 打开仓库页面 **`Settings` → `Actions` → `General`**（直达链接：`https://github.com/rimsha-sonnet/QuantumultX/settings/actions`）。
+2. 找到 **`Workflow permissions`** 区域。
+3. 勾选 **`Allow GitHub Actions to create and approve pull requests`**，点击 **`Save`** 保存。
+4. 同一区域的默认权限保持 **`Read repository contents and packages permissions`** 即可——本仓库两个工作流都在各自 YAML 内显式声明了最小 `permissions`。
+
+> 如果未勾选该选项，同步脚本仍会把结果推送到 `auto/sync-upstream` 分支，随后在创建 PR 步骤报错退出，并在日志中打印上述设置路径；你也可以手动用该分支发 PR。
+> 机器人使用的是每次运行临时签发的 `GITHUB_TOKEN`，**不需要**你额外创建或配置个人访问令牌（PAT）。
 
 ## 配置要点
 

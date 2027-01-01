@@ -1,0 +1,63 @@
+name: Sync Upstream Rules
+
+# 每周一北京时间 10:23（UTC 02:23）自动拉取上游规则并提交 PR，也可在 Actions 页面手动触发。
+on:
+  schedule:
+    - cron: "23 2 * * 1"
+  workflow_dispatch:
+    inputs:
+      allow_shrink:
+        description: "允许单个文件非冗余规则减少超过 50%（默认 false，仅在确认上游大幅删减属于预期时勾选）"
+        type: boolean
+        default: false
+        required: false
+
+# 只给本工作流 GITHUB_TOKEN 所需的最小权限：推同步分支与读写 PR
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+# 不并行跑两次同步，避免同时 force-push 同一个分支
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: 同步上游规则并开 PR
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # 定时任务只跑在仓库默认分支
+    if: ${{ github.event_name == 'workflow_dispatch' || github.ref == format('refs/heads/{0}', github.event.repository.default_branch) }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: true
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: 同步上游规则
+        env:
+          ALLOW_SHRINK: ${{ inputs.allow_shrink || false }}
+        run: |
+          ARGS=()
+          if [[ "$ALLOW_SHRINK" == "true" ]]; then
+            ARGS+=(--allow-shrink)
+          fi
+          python3 Tools/sync_rules.py "${ARGS[@]}"
+
+      - name: 离线校验与工具自测
+        run: |
+          python3 Tools/validate.py
+          python3 -m unittest discover -s Tools/tests -v
+
+      - name: 推送规则变更并创建/更新 PR（不直接推 main）
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: bash Tools/open_sync_pr.sh

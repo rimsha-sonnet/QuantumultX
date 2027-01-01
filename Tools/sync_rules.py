@@ -7,7 +7,7 @@
   python3 Tools/sync_rules.py --source-dir DIR   # 离线模式：从 DIR 读取上游文件，不联网
 
 离线目录结构：
-  DIR/bm7/<上游名>.list
+  DIR/bm7/<上游名>/<上游名>.list
   DIR/ls/<规则名>.txt
 """
 
@@ -282,16 +282,20 @@ def is_covered(host_val: str, keys: set[tuple[str, str]]) -> bool:
     return False
 
 
-def main() -> int:
+def main(
+    argv: list[str] | None = None,
+    sources_path: Path = SOURCES_TOML,
+    rules_dir: Path = RULES_DIR,
+) -> int:
     parser = argparse.ArgumentParser(description="同步 Rules/*.list（来源声明在 Tools/sources.toml）")
     parser.add_argument("--check", action="store_true", help="只打印差异摘要，不修改任何文件")
     parser.add_argument("--only", help="只同步指定文件，逗号分隔（支持 tag 或文件名，如 DouYin,X）")
     parser.add_argument("--source-dir", type=Path, help="离线源目录（含 bm7/ 与 ls/ 子目录），指定后不联网")
     parser.add_argument("--cache-dir", type=Path, help="下载缓存目录（默认使用临时目录，运行结束自动清理）")
     parser.add_argument("--allow-shrink", action="store_true", help="允许单个文件规则数比当前减少超过 50%%")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
-    syncer = RuleSyncer()
+    syncer = RuleSyncer(sources_path=sources_path, rules_dir=rules_dir)
     targets = resolve_targets(syncer.cfg, args.only)
 
     with tempfile.TemporaryDirectory(prefix="qx-sync-") as tmp:

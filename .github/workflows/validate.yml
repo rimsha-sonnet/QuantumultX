@@ -1,0 +1,39 @@
+name: Validate
+
+# 只跑离线校验与本地单元测试，不访问任何上游规则源，不依赖第三方仓库可用性。
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: 离线校验与工具自测
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+
+      - name: 离线全量校验
+        run: python3 Tools/validate.py
+
+      - name: 工具离线单元测试
+        run: python3 -m unittest discover -s Tools/tests -v
+
+      - name: 检查 shell 脚本语法
+        run: bash -n Tools/open_sync_pr.sh

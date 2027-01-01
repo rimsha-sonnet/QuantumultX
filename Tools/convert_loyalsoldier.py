@@ -83,7 +83,7 @@ def read_source(name: str, source_dir: Path | None) -> str:
         return response.read().decode("utf-8")
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description="将 Loyalsoldier Clash 规则独立导出为 QX .list（不修改 Rules/，日常上游同步请用 sync_rules.py）"
     )
@@ -96,7 +96,7 @@ def main() -> int:
         help="输出目录（必填，仅写独立 <name>.list 文件，绝不写入 Rules/）",
     )
     parser.add_argument("--source-dir", type=Path, help="读取本地 <name>.txt 文件而不联网下载")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     names = list(LISTS) if args.all else [n.strip() for n in args.only.split(",") if n.strip()]
     unknown = [n for n in names if n not in LISTS]
