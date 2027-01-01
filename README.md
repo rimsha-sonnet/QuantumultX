@@ -5,7 +5,7 @@
 ## 仓库结构
 
 ```
-QuanX/
+quanx-config/
 ├── QuanX.conf                  主配置文件：DNS、分流、MITM
 ├── Rewrites/
 │   └── YouTube.conf            YouTube 远程重写规则
@@ -55,7 +55,7 @@ QuanX/
 仓库为公开仓库，可直接在 Quantumult X 中导入：
 
 ```text
-https://raw.githubusercontent.com/rimsha-sonnet/QuantumultX/main/QuanX.conf
+https://raw.githubusercontent.com/rimsha-sonnet/quanx-config/main/QuanX.conf
 ```
 
 `QuanX.conf` 中的 `[filter_remote]` 已指向同一仓库的 `Rules/*.list`，无需 token。
@@ -192,7 +192,7 @@ python3 Tools/convert_loyalsoldier.py --only private,telegramcidr --out-dir /tmp
 
 GitHub 仓库**默认可能关闭**“允许 Actions 创建 PR”选项。为了让每周同步机器人能自动开 PR，请确认勾选一次：
 
-1. 打开仓库页面 **`Settings` → `Actions` → `General`**（直达链接：`https://github.com/rimsha-sonnet/QuantumultX/settings/actions`）。
+1. 打开仓库页面 **`Settings` → `Actions` → `General`**（直达链接：`https://github.com/rimsha-sonnet/quanx-config/settings/actions`）。
 2. 找到 **`Workflow permissions`** 区域。
 3. 勾选 **`Allow GitHub Actions to create and approve pull requests`**，点击 **`Save`** 保存。
 4. 同一区域的默认权限保持 **`Read repository contents and packages permissions`** 即可——本仓库两个工作流都在各自 YAML 内显式声明了最小 `permissions`。

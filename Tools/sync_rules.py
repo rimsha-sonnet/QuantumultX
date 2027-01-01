@@ -128,7 +128,7 @@ class RuleFetcher:
                 raise FileNotFoundError(f"offline source missing: {local}")
             text = local.read_text(encoding="utf-8")
         else:
-            req = urllib.request.Request(url, headers={"User-Agent": "quantumultx-sync"})
+            req = urllib.request.Request(url, headers={"User-Agent": "quanx-config-sync"})
             with urllib.request.urlopen(req, timeout=self.timeout) as resp:
                 if getattr(resp, "status", 200) != 200:
                     raise RuntimeError(f"HTTP {resp.status} for {url}")

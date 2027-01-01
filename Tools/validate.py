@@ -19,7 +19,7 @@ ROOT = Path(__file__).resolve().parent.parent
 RULES_DIR = ROOT / "Rules"
 CONF = ROOT / "QuanX.conf"
 SOURCES_TOML = Path(__file__).resolve().parent / "sources.toml"
-RAW_BASE = "https://raw.githubusercontent.com/rimsha-sonnet/QuantumultX/main"
+RAW_BASE = "https://raw.githubusercontent.com/rimsha-sonnet/quanx-config/main"
 
 ALLOWED_TYPES = {
     "HOST",
