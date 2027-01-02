@@ -13,6 +13,6 @@ HOST-SUFFIX,claude.app,reject
 HOST-SUFFIX,claude.com,reject
 HOST-SUFFIX,claudemcpcontent.com,reject
 HOST-SUFFIX,claudeusercontent.com,reject
-IP-CIDR,160.79.104.0/23,reject,no-resolve
-IP6-CIDR,2607:6bc0::/48,reject,no-resolve
-IP-ASN,399358,reject,no-resolve
+IP-CIDR,160.79.104.0/23,reject
+IP6-CIDR,2607:6bc0::/48,reject
+IP-ASN,399358,reject

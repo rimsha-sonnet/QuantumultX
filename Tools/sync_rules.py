@@ -66,10 +66,8 @@ def parse_rule_line(text: str, policy: str | None = None) -> tuple[str, str]:
 
 
 def format_rule(rtype: str, value: str, policy: str) -> str:
-    line = f"{rtype},{value},{policy}"
-    if rtype in IP_TYPES:
-        line += ",no-resolve"
-    return line
+    # Quantumult X 原生不支持 Surge 的 no-resolve 参数，规则只输出三列（类型、匹配值、策略）。
+    return f"{rtype},{value},{policy}"
 
 
 def sort_key(item: tuple[str, str]):
@@ -149,10 +147,22 @@ class RuleFetcher:
         return self._fetch_url(url, Path("ls") / f"{name}.txt")
 
 
+def domain_matches(domain: str, rtype: str, value: str) -> bool:
+    """判断域名是否命中规则（不含通配符规则）。"""
+    if rtype == "HOST":
+        return domain == value
+    if rtype == "HOST-SUFFIX":
+        return domain == value or domain.endswith("." + value)
+    if rtype == "HOST-KEYWORD":
+        return value in domain
+    return False
+
+
 class RuleSyncer:
-    def __init__(self, sources_path: Path = SOURCES_TOML, rules_dir: Path = RULES_DIR):
+    def __init__(self, sources_path: Path = SOURCES_TOML, rules_dir: Path = RULES_DIR, conf_path: Path | None = None):
         self.cfg = tomllib.loads(sources_path.read_text(encoding="utf-8"))
         self.rules_dir = rules_dir
+        self.conf_path = conf_path or rules_dir.parent / "QuanX.conf"
         self.specs: dict[str, dict] = {item["name"]: item for item in self.cfg["list"]}
         self.unmanaged: list[str] = list(self.cfg.get("unmanaged_files", []))
         self._memo: dict[str, set[tuple[str, str]]] = {}
@@ -176,6 +186,15 @@ class RuleSyncer:
             if not ls_rules:
                 raise RuntimeError(f"{name}: 上游 ls/{ls_name} 解析结果为 0 条规则（疑似空文件/异常响应），拒绝写入")
             rules.update(ls_rules)
+        allow_types = set(spec.get("allow_types", []))
+        if allow_types:
+            before_n = len(rules)
+            rules = {r for r in rules if r[0] in allow_types}
+            if not rules and (spec.get("bm7") or spec.get("ls")):
+                raise RuntimeError(
+                    f"{name}: 按 allow_types 过滤后从上游解析结果为 0 条规则，拒绝写入"
+                )
+            _ = before_n
         for extra in spec.get("extra", []):
             rules.add(parse_rule_line(extra))
         self._raw_cache[key] = rules
@@ -200,6 +219,10 @@ class RuleSyncer:
                 ref_rules = read_local_rules(self.rules_dir / ref)
             rules -= ref_rules
 
+        for ref in spec.get("exclude_overlaps_from", []):
+            ref_rules = self.load_ref_rules(ref, fetcher, _stack + (name,))
+            rules = remove_overlap(rules, ref_rules)
+
         rules = prune_subsumed(rules)
         if not rules:
             raise RuntimeError(f"{name}: 0 rules produced; aborting to prevent wiping file")
@@ -210,6 +233,17 @@ class RuleSyncer:
                 raise ValueError(f"{name}: unsupported policy {policy!r}")
         self._memo[name] = set(rules)
         return rules
+
+    def load_ref_rules(self, ref: str, fetcher: RuleFetcher, stack: tuple[str, ...]) -> set[tuple[str, str]]:
+        """加载用于参照的其他规则集合（托管列表递归构建；非托管列表从本地 Rules/ 读取）。"""
+        if ref in self.specs:
+            return self.build_rules(ref, fetcher, stack)
+        if ref == "@filter_local":
+            return read_filter_local_domain_rules(self.conf_path)
+        path = self.rules_dir / ref
+        if not path.exists():
+            raise RuntimeError(f"引用参照文件不存在: {path}")
+        return read_local_rules(path)
 
     def render(self, name: str, rules: set[tuple[str, str]]) -> str:
         spec = self.specs[name]
@@ -240,6 +274,30 @@ class RuleSyncer:
         return "\n".join(lines + ordered) + "\n"
 
 
+def read_filter_local_domain_rules(conf_path: Path) -> set[tuple[str, str]]:
+    """读取 QuanX.conf [filter_local] 中的域名类规则（与 .list 规则同样剔除以尽量隔离影响）。"""
+    out: set[tuple[str, str]] = set()
+    if not conf_path.exists():
+        return out
+    in_fl = False
+    for raw in conf_path.read_text(encoding="utf-8").splitlines():
+        s = raw.strip()
+        if s.startswith("[") and s.endswith("]"):
+            in_fl = s.lower() == "[filter_local]"
+            continue
+        if not in_fl or not s or s.startswith((";", "#", "//")):
+            continue
+        p = [x.strip() for x in s.split(",")]
+        rtype = p[0].upper()
+        if rtype == "DOMAIN-SUFFIX":
+            rtype = "HOST-SUFFIX"
+        if rtype == "DOMAIN":
+            rtype = "HOST"
+        if rtype in ("HOST", "HOST-SUFFIX"):
+            out.add((rtype, p[1].lower()))
+    return out
+
+
 def read_local_rules(path: Path) -> set[tuple[str, str]]:
     if not path.exists():
         return set()
@@ -248,7 +306,8 @@ def read_local_rules(path: Path) -> set[tuple[str, str]]:
         s = raw.strip()
         if not s or s.startswith(("#", ";")):
             continue
-        out.add(parse_rule_line(s))
+        p = [x.strip() for x in s.split(",")]
+        out.add((p[0].upper(), p[1].lower() if p[0].upper() != "USER-AGENT" else p[1]))
     return out
 
 
@@ -273,6 +332,41 @@ def resolve_targets(spec: dict, only: str | None) -> list[str]:
     if unknown:
         raise SystemExit(f"未知同步目标: {', '.join(unknown)}（可选 tag 或文件名）")
     return [n for n in all_names if n in resolved]
+
+
+def _suffixes_of_domain(domain: str) -> list[str]:
+    parts = domain.split(".")
+    return [".".join(parts[i:]) for i in range(len(parts))]
+
+
+def remove_overlap(rules: set[tuple[str, str]], ref: set[tuple[str, str]]) -> set[tuple[str, str]]:
+    """删除与 ref 中任何 HOST 或 HOST-SUFFIX 规则存在域名空间交集的条目。
+
+    用于「兜底/补盲列表」：被本函数过滤后与现有列表零重叠，无论客户端是否开启
+    「分流匹配优化」或按什么优先级匹配，都不会抢走现有规则的任何命中。
+    """
+    ref_hosts = {v for t, v in ref if t == "HOST"}
+    ref_sufs = {v for t, v in ref if t == "HOST-SUFFIX"}
+    # ref_ancestors 收集 ref 所有 HOST 和 HOST-SUFFIX 值自身的各级父后缀。
+    # 若候选后缀 v 出现在 ref_ancestors 中，说明至少有一个 ref 主机/后缀落在 v 内部，二者重叠。
+    ref_ancestors = set()
+    for item in ref_hosts | ref_sufs:
+        ref_ancestors.update(_suffixes_of_domain(item))
+
+    out: set[tuple[str, str]] = set()
+    for rtype, value in rules:
+        if rtype == "HOST":
+            if value in ref_hosts:
+                continue
+            if any(s in ref_sufs for s in _suffixes_of_domain(value)):
+                continue
+        elif rtype == "HOST-SUFFIX":
+            if any(s in ref_sufs for s in _suffixes_of_domain(value)):
+                continue
+            if value in ref_ancestors:
+                continue
+        out.add((rtype, value))
+    return out
 
 
 def is_covered(host_val: str, keys: set[tuple[str, str]]) -> bool:
@@ -310,7 +404,7 @@ def main(
             if cur in need:
                 continue
             need.append(cur)
-            for ref in syncer.specs[cur].get("exclude_from", []):
+            for ref in syncer.specs[cur].get("exclude_from", []) + syncer.specs[cur].get("exclude_overlaps_from", []):
                 if ref in syncer.specs and ref not in need:
                     queue.append(ref)
         try:

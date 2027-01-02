@@ -177,8 +177,8 @@ def check_rules_and_conf(errors: list[str], warnings: list[str]) -> None:
             if pol not in ALLOWED_POLICIES:
                 errors.append(f"[格式] {fn} 非法策略: {r}")
             pols.add(pol)
-            if rtype in IP_TYPES and not any(x.lower() == "no-resolve" for x in p[3:]):
-                errors.append(f"[no-resolve] {fn} IP 规则缺少 no-resolve: {r}")
+            if any(x.lower() == "no-resolve" for x in p[3:]):
+                errors.append(f"[语法] {fn} 含 Quantumult X 不支持的 Surge 参数 no-resolve: {r}")
             key = (rtype.lower(), val.lower())
             if key in seen:
                 warnings.append(f"[重复] {fn} 内部重复规则: {r}")
@@ -219,6 +219,7 @@ def check_conf_references(conf: str, errors: list[str]) -> None:
 
     tags = []
     own_urls = {}
+    own_url_info = {}
     for l in fr_lines:
         if l.startswith("http://") or l.startswith("https://"):
             info = parse_remote_line(l)
@@ -231,12 +232,19 @@ def check_conf_references(conf: str, errors: list[str]) -> None:
                 rel = url[len(RAW_BASE) + 1 :]
                 if not (ROOT / rel).exists():
                     errors.append(f"[filter_remote] 远程 URL 对应本地文件不存在: {l}")
+                own_url_info[rel] = info
                 own_urls[rel] = tag
+                if rel.endswith(".list") and info.get("opt-parser") != "false":
+                    errors.append(f"[filter_remote] 本仓库原生 .list 需显式设置 opt-parser=false（防资源解析器改写原生规则）: {l}")
             else:
                 warnings_msg = f"[filter_remote] 非本仓库远程规则（请确认是有意保留）: {url}"
                 print("WARN:", warnings_msg)
         elif not l.startswith(("FILTER_REGION", "FILTER_LAN", "FILTER_")):
             errors.append(f"[filter_remote] 无法识别的配置行: {l}")
+
+    for l in fr_lines:
+        if "no-resolve" in l.lower():
+            errors.append(f"[filter_remote] 不支持 no-resolve 参数: {l}")
 
     if len(tags) != len(set(tags)):
         errors.append(f"[filter_remote] 存在重复 tag: {sorted(tags)}")

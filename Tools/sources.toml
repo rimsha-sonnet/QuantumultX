@@ -6,6 +6,7 @@
 #
 # extra / exclude 的每一项写为 "规则类型,匹配值"（不写策略列，策略统一取该条目的 policy）。
 # exclude_from 用于减去另一个 .list 文件中已存在的规则（如 OpenAI 减去 ChatGPT）。
+# allow_types 用于只保留指定规则类型；exclude_overlaps_from 用于剔除与参照列表存在域名重叠的条目（补盲专用）。
 
 bm7_base_url = "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/QuantumultX"
 ls_base_url = "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/release"
@@ -235,3 +236,33 @@ exclude = []
 exclude_from = []
 extra = ["HOST-SUFFIX,android-x86.org", "HOST-SUFFIX,androidapksfree.com", "HOST-SUFFIX,blogspot.cat", "HOST-SUFFIX,ggpht.com", "HOST-SUFFIX,google.ac", "HOST-SUFFIX,google.af", "HOST-SUFFIX,google.ai", "HOST-SUFFIX,google.com.nf", "HOST-SUFFIX,google.eu", "HOST-SUFFIX,google.gp", "HOST-SUFFIX,google.hk", "HOST-SUFFIX,google.it.ao", "HOST-SUFFIX,google.mx", "HOST-SUFFIX,google.tk", "HOST-SUFFIX,google.us", "HOST-SUFFIX,google.vn", "HOST-SUFFIX,googleartproject.com", "HOST-SUFFIX,googlechinawebmaster.com", "HOST-SUFFIX,googlegroups.com", "HOST-SUFFIX,googlehosted.com", "HOST-SUFFIX,googleideas.com", "HOST-SUFFIX,googleinsidesearch.com", "HOST-SUFFIX,googlevideo.com", "HOST-SUFFIX,googleweblight.com", "HOST-SUFFIX,googlezip.net", "HOST-SUFFIX,gvt1.com", "HOST-SUFFIX,translate.goog", "HOST-SUFFIX,usercontent.goog", "HOST-SUFFIX,youtube-nocookie.com", "HOST-SUFFIX,youtube.com", "HOST-SUFFIX,youtubeeducation.com", "HOST-SUFFIX,youtubegaming.com", "HOST-SUFFIX,youtubekids.com", "HOST-SUFFIX,ytimg.com"]
 note = "本地补充的 34 条后缀（含 YouTube 系）已写入 extra"
+
+[[list]]
+name = "ProxyExtra.list"
+tag = "ProxyExtra"
+policy = "proxy"
+title = "海外代理补盲 (Proxy 精选)"
+desc = "海外代理泛匹配补盲：上游 Proxy 列表的纯域名部分，剔除已被现有规则覆盖的重叠条目"
+bm7 = "Proxy"
+ls = []
+allow_types = ["HOST", "HOST-SUFFIX"]
+exclude = []
+exclude_from = []
+exclude_overlaps_from = ["@filter_local", "WeChat.list", "QQ.list", "Taobao.list", "AliPay.list", "DouYin.list", "BiliBili.list", "Apple.list", "X.list", "TikTok.list", "Telegram.list", "Spotify.list", "Netflix.list", "Instagram.list", "ChatGPT.list", "OpenAI.list", "Gemini.list", "YouTube.list", "Google.list", "ClaudeBlock.list", "Muse.list"]
+extra = ["HOST-SUFFIX,office.com", "HOST-SUFFIX,office.net", "HOST-SUFFIX,office365.com"]
+note = "仅取 HOST/HOST-SUFFIX，排除 USER-AGENT 与模糊 HOST-KEYWORD；放在具体服务列表之后作补盲"
+
+[[list]]
+name = "ChinaExtra.list"
+tag = "ChinaExtra"
+policy = "direct"
+title = "国内直连补盲 (China 精选)"
+desc = "国内直连泛匹配补盲：上游 China 列表的纯域名部分，排除裸 cn/ms 后缀并剔除与现有规则重叠条目"
+bm7 = "China"
+ls = []
+allow_types = ["HOST", "HOST-SUFFIX"]
+exclude = ["HOST-SUFFIX,cn", "HOST-SUFFIX,ms"]
+exclude_from = []
+exclude_overlaps_from = ["@filter_local", "WeChat.list", "QQ.list", "Taobao.list", "AliPay.list", "DouYin.list", "BiliBili.list", "Apple.list", "X.list", "TikTok.list", "Telegram.list", "Spotify.list", "Netflix.list", "Instagram.list", "ChatGPT.list", "OpenAI.list", "Gemini.list", "YouTube.list", "Google.list", "ClaudeBlock.list", "Muse.list", "ProxyExtra.list"]
+extra = []
+note = "仅取 HOST/HOST-SUFFIX，排除裸 cn/ms 与模糊关键词；放在所有具体与海外规则之后只接管剩余未命中域名"

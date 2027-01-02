@@ -31,6 +31,8 @@ quanx-config/
 │   ├── Gemini.list             Gemini
 │   ├── YouTube.list            YouTube
 │   ├── Google.list             Google 全系服务
+│   ├── ProxyExtra.list         海外代理补盲（上游 Proxy 纯域名后缀，只接管未被上述列表覆盖的域名）
+│   ├── ChinaExtra.list         国内直连补盲（上游 China 纯域名后缀，只接管未被上述与海外规则覆盖的域名）
 │   └── ClaudeBlock.list        Claude Code / Claude 服务封禁（reject，置顶优先匹配）
 ├── Scripts/                    由 YouTube.conf 通过远程 raw 地址引用的重写脚本
 │   ├── yt-auto-header.js       YouTube 请求头处理（log_event）
@@ -93,6 +95,7 @@ https://raw.githubusercontent.com/rimsha-sonnet/quanx-config/main/QuanX.conf
 1. 直连服务远程规则：微信、腾讯全系（Tencent）、阿里全系（Alibaba）、支付宝、抖音、哔哩哔哩、Apple 全球（不区分地区，含私有网络后缀）。
 2. 海外代理服务远程规则：X（含 SpaceX / SpaceXSI / Cursor 补充）、TikTok、Telegram、Spotify、Netflix、Instagram、ChatGPT、OpenAI、Muse。
 3. Google 系远程规则：Gemini、YouTube 在前，Google 泛匹配在后。
+4. 泛域名补盲规则：`ProxyExtra.list`（海外代理后缀补盲）在前，`ChinaExtra.list`（国内直连后缀补盲）在后。两个列表只取 `HOST` 与 `HOST-SUFFIX`（去掉上游的模糊 `HOST-KEYWORD` 和 `USER-AGENT`），并由 `sync_rules.py` 自动剔除与以上所有列表重叠的条目（排除裸 `cn`/`ms` 后缀），因此只接管前面规则都未命中的域名，不抢占任何已有规则。抽样常见中外网站中，域名规则直接命中率从 54/127 提升到 114/127，减少未收录域名先去国内 DoH 查 IP 再猜 `geoip` 的比例。
 
 `[filter_local]` 中的规则按从上到下顺序为：
 
@@ -137,11 +140,13 @@ https://raw.githubusercontent.com/rimsha-sonnet/quanx-config/main/QuanX.conf
 
 分流规则分为两类维护方式，归属声明在 [`Tools/sources.toml`](Tools/sources.toml) 中：
 
-- **托管同步规则**（`[[list]]` 中的 18 个文件）：由 `Tools/sync_rules.py` 按声明从上游生成，并在生成时合并本地补丁。**不要直接手改这些文件的正文**，否则下次同步会被覆盖。
+- **托管同步规则**（`[[list]]` 中的 20 个文件）：由 `Tools/sync_rules.py` 按声明从上游生成，并在生成时合并本地补丁。**不要直接手改这些文件的正文**，否则下次同步会被覆盖。
   - `extra`：本地固定追加的规则（写 `"规则类型,匹配值"`，不写策略列），例如抖音的图片 CDN / `zijieapi.com`、X 的 SpaceX / SpaceXSI / Cursor 域名与 ASN 网段。
   - `exclude`：强制排除的上游规则（例如 `Apple.list` 排除 `akadns.net`、`TikTok.list` 排除 `snssdk.com`）。
   - `exclude_from`：从本文件中减去另一个 `.list` 的条目（例如 `OpenAI.list` 自动减去 `ChatGPT.list`）。
-  - 策略统一取该条目声明的 `policy`，所有 `IP-CIDR` / `IP6-CIDR` / `IP-ASN` 自动生成时带 `no-resolve`，`# TOTAL` 自动计算，同文件内被父后缀覆盖的冗余子域自动去重。
+  - `allow_types`：只保留指定规则类型（例如 `ProxyExtra` 和 `ChinaExtra` 只保留 `HOST` 与 `HOST-SUFFIX`，排除模糊关键词和 UA）。
+  - `exclude_overlaps_from`：剔除与参照列表存在域名交集的条目（含父后缀/子后缀、精确主机落在后缀内等重叠关系）；写 `"@filter_local"` 时额外参照 `QuanX.conf` 的 `[filter_local]` 域名规则，保证补盲列表与现有配置零重叠。
+  - 策略统一取该条目声明的 `policy`，**不输出 Surge 专用的 `no-resolve` 参数**（Quantumult X 原生不支持 `no-resolve`，上游 `blackmatrix7` QX 原生列表均为 `类型,值,策略` 三列），`# TOTAL` 自动计算，同文件内被父后缀覆盖的冗余子域自动去重。
   - `tag` 与 `QuanX.conf` 中的远程引用保持一致，修改规则时请保持 `tag` 不变（见下方说明）。
 - **人工维护规则**（`unmanaged_files`）：`Muse.list` 与 `ClaudeBlock.list` 完全手工维护，同步脚本永远不会改动它们。另外 `ChatGPT.list` 在 `[[list]]` 中通过固定 `extra` 维护 5 条专用子集（上游无独立 ChatGPT 目录）。
 
@@ -226,6 +231,7 @@ python3 Tools/convert_loyalsoldier.py --only private,telegramcidr --out-dir /tmp
 - 优先使用 DoH3，本地解析使用阿里与腾讯国内 DoH（双份冗余）。
 - 默认丢弃 443 端口的 STUN 和 QUIC 包。
 - `[policy]` 为空，规则统一使用 Quantumult X 内置 `direct`、`proxy`、`reject` 策略，不依赖自定义策略组。
+- 所有本仓库的 `[filter_remote]` URL 显式声明 `opt-parser=false`，直接按 Quantumult X 原生三列格式读取，不经过外部订阅解析器二次转换。
 - `excluded_routes` 排除常见私有网段，避免本地回环和局域网流量进入代理。
 - `dns_exclusion_list` 对运营商认证、银行认证、mDNS 等域名禁用占位 IP（198.18.0.0/15）映射，改用真实 DNS 解析。
 
@@ -245,6 +251,7 @@ python3 Tools/convert_loyalsoldier.py --only private,telegramcidr --out-dir /tmp
 1. **只改了 `Rules/*.list`**：进入 QX 过滤器/远程资源列表，手动刷新对应的 tag（如 `DouYin`、`X`）。默认自动更新间隔为 24 小时，手动刷新可立即生效。
 2. **改了 `QuanX.conf`（新增/删除/排序远程引用、`[filter_local]`、`[mitm]` 等）**：
    - 在 QX 中更新远程配置（拉取最新 `QuanX.conf`）。更新时确认 QX 填的是当前仓库地址 `https://raw.githubusercontent.com/rimsha-sonnet/quanx-config/main/QuanX.conf`。
+   - **本次新增了两个远程列表 `tag=ProxyExtra`（海外代理补盲）和 `tag=ChinaExtra`（国内直连补盲）**：若导入远程主配置后列表里没自动出现这两个 tag，可在 QX 的「过滤器 - 远程资源」里手动添加对应 URL（URL 在 `QuanX.conf` 的 `[filter_remote]` 末尾）；原有的 20 个 tag 未变，不会残留。
    - **删除远程引用需手动清理旧条目**：从 `QuanX.conf` 移除某个远程规则后，已添加进 QX 列表的旧 tag 不会自动消失，需在过滤器列表手动左滑删除。
    - **不要随意修改已有 `tag` 名**：修改 tag 会导致 QX 新增一个新条目并残留旧条目。`Tools/validate.py` 会检查 `tag` 与 `sources.toml` 保持一致。
    - 改动 `[mitm] hostname` 后，如证书已安装信任，重开 QX 开关即可。

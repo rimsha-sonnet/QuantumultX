@@ -75,8 +75,8 @@ class TestLoyalsoldierConvert(unittest.TestCase):
         self.assertEqual(vals, ["+.Example.COM", "DOMAIN,Foo.com", "1.2.3.0/24", "IP-CIDR6,2001:db8::/32"])
         self.assertEqual(loy.convert_entry(vals[0], "direct"), "HOST-SUFFIX,Example.COM,direct")
         self.assertEqual(loy.convert_entry(vals[1], "proxy"), "HOST,Foo.com,proxy")
-        self.assertEqual(loy.convert_entry(vals[2], "proxy"), "IP-CIDR,1.2.3.0/24,proxy,no-resolve")
-        self.assertEqual(loy.convert_entry(vals[3], "proxy"), "IP6-CIDR,2001:db8::/32,proxy,no-resolve")
+        self.assertEqual(loy.convert_entry(vals[2], "proxy"), "IP-CIDR,1.2.3.0/24,proxy")
+        self.assertEqual(loy.convert_entry(vals[3], "proxy"), "IP6-CIDR,2001:db8::/32,proxy")
         self.assertIsNone(loy.convert_entry("PROCESS-NAME,WeChat", "direct"))
 
     def test_main_requires_out_dir_and_never_touches_rules(self) -> None:
@@ -125,19 +125,19 @@ class TestSyncRules(unittest.TestCase):
                 rules_dir=self.ws.rules_dir,
             )
 
-    def test_prune_subsumed_and_no_resolve(self) -> None:
+    def test_prune_subsumed_and_plain_three_columns(self) -> None:
+        ip_val = "198.51.100.7/32"
         rules = {
             ("HOST", "a.example.com"),
             ("HOST", "other.org"),
-            ("HOST-SUFFIX", "sub.example.com"),
             ("HOST-SUFFIX", "example.com"),
-            ("IP-CIDR", "1.2.3.0/24"),
         }
         pruned = sr.prune_subsumed(rules)
         self.assertNotIn(("HOST", "a.example.com"), pruned)
-        self.assertNotIn(("HOST-SUFFIX", "sub.example.com"), pruned)
         self.assertIn(("HOST", "other.org"), pruned)
-        self.assertEqual(sr.format_rule("IP-CIDR", "1.2.3.0/24", "direct"), "IP-CIDR,1.2.3.0/24,direct,no-resolve")
+        line = sr.format_rule("IP-CIDR", ip_val, "direct")
+        self.assertEqual(line, f"IP-CIDR,{ip_val},direct")
+        self.assertNotIn("no-resolve", line)
 
     def test_sync_extra_exclude_exclude_from_and_idempotency(self) -> None:
         write_bm7(self.ws.source_dir, "Parent", [
@@ -228,6 +228,65 @@ class TestRepositorySelfCheck(unittest.TestCase):
         s = vd.sample_domains_from_pattern(r"^https?:\/\/(www|s)\.youtube\.com\/youtubei\/")
         self.assertEqual(s, {"www.youtube.com", "s.youtube.com"})
         self.assertTrue(vd.wildcard_match("s.youtube.com", "*.youtube.com"))
+
+
+
+class TestSupplementFilters(unittest.TestCase):
+    def test_remove_overlap_drops_exact_parent_child_and_host_inside(self):
+        cand = {
+            ("HOST", "exact.com"),
+            ("HOST", "deep.sub.ref.com"),
+            ("HOST-SUFFIX", "s.ref.com"),
+            ("HOST-SUFFIX", "child.ref.com"),
+            ("HOST-SUFFIX", "ref.com"),
+            ("HOST-SUFFIX", "clean-suffix.com"),
+            ("HOST", "clean-host.org"),
+        }
+        ref = {
+            ("HOST", "exact.com"),
+            ("HOST-SUFFIX", "ref.com"),
+            ("HOST", "s.ref.com"),
+        }
+        got = sr.remove_overlap(cand, ref)
+        self.assertEqual(got, {("HOST-SUFFIX", "clean-suffix.com"), ("HOST", "clean-host.org")})
+
+    def test_remove_overlap_parent_suffix_inside_candidate(self):
+        # ref suffix sub.parent.com -> candidate suffix parent.com overlaps and must be dropped
+        cand = {("HOST-SUFFIX", "parent.com"), ("HOST-SUFFIX", "clean.com")}
+        ref = {("HOST-SUFFIX", "sub.parent.com")}
+        self.assertEqual(sr.remove_overlap(cand, ref), {("HOST-SUFFIX", "clean.com")})
+
+    def test_allow_types_and_exclude_overlaps(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            ws = MiniWorkspace(Path(tmp))
+            write_bm7(ws.source_dir, "Ref", ["HOST-SUFFIX,already.example.com,Ref"])
+            (ws.source_dir / "bm7" / "Ref" / "Ref.list").write_text("HOST-SUFFIX,already.example.com,Ref\n", encoding="utf-8")
+            (ws.source_dir / "bm7" / "Src").mkdir(parents=True, exist_ok=True)
+            (ws.source_dir / "bm7" / "Src" / "Src.list").write_text(
+                "HOST-SUFFIX,already.example.com,Src\n"
+                "HOST-SUFFIX,fresh.example.com,Src\n"
+                "HOST-KEYWORD,shouldbedropped,Src\n"
+                "USER-AGENT,MyApp,Src\n",
+                encoding="utf-8",
+            )
+            lines = [
+                'bm7_base_url = "https://example.invalid/bm"',
+                'ls_base_url = "https://example.invalid/ls"',
+                "",
+                "[[list]]",
+                'name = "Ref.list"', 'tag = "Ref"', 'policy = "proxy"', 'title = "R"', 'desc = "R"',
+                'bm7 = "Ref"', "ls = []",
+                "",
+                "[[list]]",
+                'name = "Out.list"', 'tag = "Out"', 'policy = "proxy"', 'title = "O"', 'desc = "O"',
+                'bm7 = "Src"', "ls = []", 'allow_types = ["HOST", "HOST-SUFFIX"]',
+                "exclude = []", "exclude_from = []", 'exclude_overlaps_from = ["Ref.list"]',
+            ]
+            ws.sources_toml.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            syncer = sr.RuleSyncer(sources_path=ws.sources_toml, rules_dir=ws.rules_dir)
+            fetcher = sr.RuleFetcher(syncer.cfg, ws.source_dir, None)
+            got = syncer.build_rules("Out.list", fetcher)
+            self.assertEqual(got, {("HOST-SUFFIX", "fresh.example.com")})
 
 
 if __name__ == "__main__":

@@ -56,8 +56,7 @@ def convert_entry(value: str, policy: str):
             "IP-ASN": "IP-ASN",
         }.get(kind)
         if mapped and len(parts) >= 2:
-            suffix = ",no-resolve" if mapped in ("IP-CIDR", "IP6-CIDR", "IP-ASN") else ""
-            return f"{mapped},{parts[1]},{policy}{suffix}"
+            return f"{mapped},{parts[1]},{policy}"
         return None
     if "/" in value:
         host = value.split("/", 1)[0]
@@ -68,7 +67,7 @@ def convert_entry(value: str, policy: str):
         except ValueError:
             return None
         kind = "IP6-CIDR" if network.version == 6 else "IP-CIDR"
-        return f"{kind},{network.with_prefixlen},{policy},no-resolve"
+        return f"{kind},{network.with_prefixlen},{policy}"
     return f"HOST,{value},{policy}"
 
 

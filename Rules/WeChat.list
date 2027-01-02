@@ -36,6 +36,6 @@ HOST-SUFFIX,wx.qq.com,direct
 HOST-SUFFIX,wxapp.tc.qq.com,direct
 HOST-SUFFIX,wxs.qq.com,direct
 HOST-SUFFIX,yun-hl.3g.qq.com,direct
-IP-ASN,132203,direct,no-resolve
+IP-ASN,132203,direct
 USER-AGENT,MicroMessenger*,direct
 USER-AGENT,WeChat*,direct
