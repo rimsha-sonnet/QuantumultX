@@ -86,6 +86,22 @@ https://raw.githubusercontent.com/rimsha-sonnet/quanx-config/main/QuanX.conf
 
 `QuanX.conf` 当前只保留上述 YouTube 相关 MITM 域名，其他重写和策略组已清理。
 
+#### 重要：更新主配置时 MITM 证书的处理（避免证书“失效”）
+
+本仓库的 `QuanX.conf` **不包含你的私人证书内容**（`p12` 和 `passphrase` 都是注释或空值，不能把私钥推到公开仓库）。Quantumult X 加载一份配置时，HTTPS 解密所用的 CA 以**当前生效配置里 `[mitm]` 的 `p12` / `passphrase`** 为准，**不会自动沿用另一份配置里填过的证书**（[社区 QX 模板审计](https://github.com/braver-braver/QxRuleSet/pull/40) 同样指出：`[mitm]` 缺少 `passphrase` / `p12` 时 HTTPS 解密不会生效）。
+
+因此分三种情况：
+
+1. **只是让仓库里的 `Rules/*.list` 或 `YouTube.conf` 更新生效（日常最常见）**：
+   不要去「配置 → 更新」重拉整个远程 `QuanX.conf`。直接在 QX 的「过滤器 → 远程资源」和「重写 → 远程重写」里手动刷新对应 tag 即可，**本机证书完全不受影响**。
+2. **仓库改了 `QuanX.conf` 本体（比如这次新增 `ProxyExtra` / `ChinaExtra`），需要把改动合进你手机上的配置**：
+   - 如果你平时使用的是**本地副本配置**（推荐）：不要重新导入远程 URL 覆盖本地配置。只需对照新 `QuanX.conf` 手动改动的几行（例如新增的那两行 `ProxyExtra`、`ChinaExtra`）加到你本地配置对应位置，或者直接按下面第 3 条「手动添加过滤器」单独补齐，**原有的证书和节点一行都不用动**。
+   - 如果你用的是 **URL 订阅远程主配置**（点了「配置 → 从 URL 下载/更新」或勾选了自动更新远程主配置）：更新后 QX 会加载仓库版的 `[mitm]`（其中没有 `p12`/`passphrase`）。你需要在更新完成后，进 QX 的 **「设置 → 更多设置 → MitM / HTTPS 解密」**（或当前配置编辑页的 MitM 部分）重新「生成新证书」或「从文件导入已有 p12 证书」，并确保描述文件已在 **iOS 系统「设置 → 通用 → VPN 与设备管理」安装、且在「设置 → 通用 → 关于本机 → 证书信任设置」开启完全信任**。
+   - **如果你曾经在 iOS 里信任过的那张 CA 证书还在系统里**（没有重新生成新 CA，只是重新填入了原 `p12` 和原密码），iOS 描述文件不需要重装，重开一次 QX 开关即可恢复解密。
+3. **想彻底不受远程主配置覆盖 MITM 影响（最省心）**：
+   以本仓库 `QuanX.conf` 为底本，在 QX 里「保存为本地配置」（或导出到「我的 iPhone」编辑），之后节点订阅、证书都在这份本地配置里维护。上游仓库的改动只需查看提交 diff 后手动合并需要的部分（`[filter_remote]` 新增的 `.list` URL 本身也可以随时在 QX 过滤器列表里手动添加，**不依赖更新整个主配置**）。
+
+
 ## 分流设计
 
 分流规则围绕“封禁置顶、具体服务在前、泛匹配与 `geoip` 兜底在后”组织。`[filter_remote]` 从上到下的配置顺序如下：
@@ -250,8 +266,12 @@ python3 Tools/convert_loyalsoldier.py --only private,telegramcidr --out-dir /tmp
 
 1. **只改了 `Rules/*.list`**：进入 QX 过滤器/远程资源列表，手动刷新对应的 tag（如 `DouYin`、`X`）。默认自动更新间隔为 24 小时，手动刷新可立即生效。
 2. **改了 `QuanX.conf`（新增/删除/排序远程引用、`[filter_local]`、`[mitm]` 等）**：
-   - 在 QX 中更新远程配置（拉取最新 `QuanX.conf`）。更新时确认 QX 填的是当前仓库地址 `https://raw.githubusercontent.com/rimsha-sonnet/quanx-config/main/QuanX.conf`。
-   - **本次新增了两个远程列表 `tag=ProxyExtra`（海外代理补盲）和 `tag=ChinaExtra`（国内直连补盲）**：若导入远程主配置后列表里没自动出现这两个 tag，可在 QX 的「过滤器 - 远程资源」里手动添加对应 URL（URL 在 `QuanX.conf` 的 `[filter_remote]` 末尾）；原有的 20 个 tag 未变，不会残留。
+   - **注意先读上文「重要：更新主配置时 MITM 证书的处理」**：重拉远程 `QuanX.conf` 会让仓库版 `[mitm]`（无私人证书）成为当前配置，需要你随后在本机 MITM 设置里重新填入/导入自己的 `p12` 与密码。
+   - 如果不想动现有证书，建议**不要整体重拉主配置**，只对照 `QuanX.conf` diff 修改你需要的那几行（或者只用下方的「手动添加过滤器」补齐新增列表）。若你确实使用远程主配置更新，更新完成后在 QX 的 MitM 设置中重新导入本机证书。
+   - **本次新增了两个远程列表 `tag=ProxyExtra`（海外代理补盲）和 `tag=ChinaExtra`（国内直连补盲）**：最省心的生效方式是不更新整个主配置，直接在 QX 的「过滤器 → 远程资源 → 右上角添加」里手动添加下面两个 URL（添加时不要勾选「强制单策略替换」/ 不设置强制策略，让 `.list` 内自带的 `proxy` 或 `direct` 策略生效）：
+     - `https://raw.githubusercontent.com/rimsha-sonnet/quanx-config/main/Rules/ProxyExtra.list`（`tag` 填 `ProxyExtra`）
+     - `https://raw.githubusercontent.com/rimsha-sonnet/quanx-config/main/Rules/ChinaExtra.list`（`tag` 填 `ChinaExtra`）
+   - 原有的 20 个 tag 未变，不会残留。手动添加后把顺序排在现有 `Google` 列表之后即可（补盲规则只接管前面规则未覆盖的域名）。
    - **删除远程引用需手动清理旧条目**：从 `QuanX.conf` 移除某个远程规则后，已添加进 QX 列表的旧 tag 不会自动消失，需在过滤器列表手动左滑删除。
    - **不要随意修改已有 `tag` 名**：修改 tag 会导致 QX 新增一个新条目并残留旧条目。`Tools/validate.py` 会检查 `tag` 与 `sources.toml` 保持一致。
    - 改动 `[mitm] hostname` 后，如证书已安装信任，重开 QX 开关即可。

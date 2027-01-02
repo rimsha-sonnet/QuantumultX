@@ -316,6 +316,9 @@ def check_readme_consistency(errors: list[str]) -> None:
     for p in sorted(RULES_DIR.glob("*.list")):
         if p.name not in readme:
             errors.append(f"[README] 仓库结构说明缺少 {p.name}")
+    for required_phrase in ("更新主配置时 MITM 证书的处理", "ProxyExtra.list", "ChinaExtra.list", "opt-parser=false"):
+        if required_phrase not in readme:
+            errors.append(f"[README] 缺少关键维护说明文字: {required_phrase}")
 
 
 def main() -> int:
