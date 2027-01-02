@@ -98,7 +98,7 @@ https://raw.githubusercontent.com/rimsha-sonnet/quanx-config/main/QuanX.conf
 
 - 本地/保留网段 IP 直连（7 条 `ip-cidr` / `ip6-cidr`：127/8、169.254/16、224/4 及对应 IPv6 段等）。
 - 海外代理域名补充（共 27 个 `host-suffix ... proxy`，含 `browserleaks.com/org/net` 3 个泄露测试域名，以及维基百科、Reddit、GitHub、StackOverflow、Medium、Discord、Pixiv、Hugging Face 等 24 个常用海外后缀）。常用海外站点在域名层直接命中代理，无需先向国内 DoH 解析 IP 再做 `geoip` 判断，减少解析延迟和 DNS 污染干扰。
-- 国内常用域名补充（41 个 `host-suffix ... direct`：百度、网易、微博、知乎、小红书等），让这些已知国内域名直接在域名层命中直连。注意这里**刻意不加裸 `cn` 后缀**，以免与 `Google.list` / `YouTube.list` 中的 `google.cn`、`gstatic.cn`、`ggpht.cn` 代理规则冲突。
+- 国内常用域名补充（38 个 `host-suffix ... direct`：百度、网易、微博、知乎、小红书等），让这些已知国内域名直接在域名层命中直连（优酷 `youku.com`、虎牙 `huya.com`、斗鱼 `douyu.com` 已由 `Taobao` 和 `QQ` 远程直连列表覆盖，不重复写入）。注意这里**刻意不加裸 `cn` 后缀**，以免与 `Google.list` / `YouTube.list` 中的 `google.cn`、`gstatic.cn`、`ggpht.cn` 代理规则冲突。
 - 最后依次是 `geoip, cn, direct` 和 `final, proxy`。
 
 以上本地域名与全部远程规则的策略重叠冲突（含后缀覆盖判定）经实测为 **0**；此外 `validate.py` 会在 CI 中自动拦截新增的跨 `.list` 文件相同规则的精确策略冲突。
